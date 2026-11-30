@@ -132,7 +132,7 @@ studying=false;start(0);
  let store;try{store=JSON.parse(localStorage.getItem(key)||localStorage.getItem('quiz-progress-v2:'+location.pathname)||localStorage.getItem('quiz-progress-v2:'+canonicalPath+'index.html'))||{tests:{}}}catch{store={tests:{}}}
  let restoring=false,active=null;
  const signature=value=>{let h=2166136261;for(const c of JSON.stringify(value))h=Math.imul(h^c.charCodeAt(0),16777619);return String(h>>>0)};
- 
+
  // Retain results from the previous mt11 implementation on first load.
  if(!Object.keys(store.tests||{}).length){try{
   const previous=JSON.parse(localStorage.getItem('math-midterm-11-v1'));

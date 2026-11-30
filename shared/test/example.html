@@ -136,7 +136,7 @@ studying=false;start(0);
  let store;try{store=JSON.parse(localStorage.getItem(key)||localStorage.getItem('quiz-progress-v2:'+location.pathname)||localStorage.getItem('quiz-progress-v2:'+canonicalPath+'index.html'))||{tests:{}}}catch{store={tests:{}}}
  let restoring=false,active=null;
  const signature=value=>{let h=2166136261;for(const c of JSON.stringify(value))h=Math.imul(h^c.charCodeAt(0),16777619);return String(h>>>0)};
- 
+
  const index=()=>partIndex,count=()=>DATA.length,sig=()=>signature(DATA[partIndex].questions),isReview=()=>false,clearTimer=()=>clearTimeout(moveTimer);
  const capture=()=>({order,pos,correct:[...correctIds],wrong:[...wrongIds],reviewMode,currentOptions,choice,locked,studying, inputs:[...document.querySelectorAll('#options input')].map(x=>({value:x.value,checked:x.checked}))});
  function restore(v){
