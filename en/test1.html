@@ -45,6 +45,8 @@ nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
 
 body{font-size:18px}#prompt{font-size:clamp(19px,4vw,24px)}#instruction,#ipa{font-size:16px}
 body{font-size:18px}#prompt{font-size:clamp(19px,4vw,24px)}#instruction,#ipa{font-size:16px}</style>
+<link rel="stylesheet" href="../shared/test/test.css?v=e23bf78abb">
+<script src="../shared/test/core.js?v=b5f4fc3102"></script>
 </head>
 <body>
 <main>
@@ -121,14 +123,7 @@ function wordWithPart(entry) {
   return entry.word + ' (' + part + ')';
 }
 
-function shuffle(items) {
-  const copy = [...items];
-  for (let index = copy.length - 1; index > 0; index--) {
-    const swap = Math.floor(Math.random() * (index + 1));
-    [copy[index], copy[swap]] = [copy[swap], copy[index]];
-  }
-  return copy;
-}
+function shuffle(items) { return TestCore.shuffle(items,true); }
 
 const normalizeWord = value => value.normalize('NFC').trim().toLowerCase()
   .replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
@@ -186,6 +181,7 @@ function render(focus = false) {
   $('question').hidden = !question;
   $('finish').hidden = Boolean(question);
   if (!question) {
+    $('summary').hidden=true;
     $('summary').textContent = run.correct + ' of ' + total + ' correct (' + Math.round(100 * run.correct / total) + '%).';
     $('retry').hidden = run.missed.length === 0;
     $('retry').textContent = 'Retry wrong answers (' + run.missed.length + ')';
@@ -331,7 +327,7 @@ render();
  const originalRender=render;
  render=function(...args){const result=originalRender(...args);save();return result};
  const reset=document.createElement('button');reset.type='button';reset.textContent='Làm lại';reset.className='action';reset.id='resetTest';reset.style.cssText='display:block;margin:16px auto';
- reset.onclick=()=>{if(!confirm('Làm lại bài test này? Tiến độ và kết quả đã lưu của bài này sẽ bị xóa.'))return;clearTimer();delete store.tests[String(index())];active=null;fresh();active=String(index());save()};
+ reset.onclick=()=>{if(!confirm(TestCore.resetMessage))return;clearTimer();delete store.tests[String(index())];active=null;fresh();active=String(index());save()};
  document.querySelector('main').append(reset);
  document.addEventListener('click',save,true);
  for(const event of ['input','change','click','submit'])document.addEventListener(event,()=>queueMicrotask(save));
@@ -341,18 +337,20 @@ render();
 })();
 </script><script>
 (()=>{
- let armed=null;
  const current=()=>sessions[unit];
- const token=()=>unit+':'+current().index;
+ const remember=()=>{const r=current(),q=r.questions[r.index];if(q){r.answers??={};r.answers[q.type+':'+q.id]={selected:r.selected,checked:r.checked};}};
+ const originalRender=render;render=function(...args){remember();return originalRender(...args);};
+ $('question').addEventListener('submit',remember,true);
  function selectCorrect(){const r=current(),q=r.questions[r.index];if(!q)return;
   r.selected=q.type==='word'?tests[unit].entries[q.id].word:q.correctId;r.checked=false;render();
  }
- document.getElementById('right').parentElement.addEventListener('click',()=>{
-  const r=current();if(r.index>=r.questions.length)return;
-  if(armed===token()){selectCorrect();r.index++;r.selected=null;r.checked=false;render();armed=null}
-  else{selectCorrect();armed=token()}
+
+ bindTestCounters({right:$('right').parentElement,wrong:$('wrong').parentElement,
+ token:()=>unit+':'+current().index,available:()=>current().index<current().questions.length,
+ isCorrect:()=>current().selected!==null&&isCorrect(current(),current().questions[current().index]),
+ show:selectCorrect,advance:()=>{remember();const r=current();r.index++;r.selected=null;r.checked=false;render();},
+ previous:()=>{const r=current();if(r.index<=0)return;remember();r.index--;const q=r.questions[r.index],saved=r.answers?.[q.type+':'+q.id];r.selected=saved?.selected??null;r.checked=saved?.checked||false;render();}
  });
- document.getElementById('wrong').parentElement.addEventListener('click',()=>{const r=current();if(r.index<=0)return;r.index--;r.selected=null;r.checked=false;armed=null;render()});
 })();
-</script></body>
+</script><script src="../shared/test/legacy-ui.js?v=f29983b50f"></script></body>
 </html>

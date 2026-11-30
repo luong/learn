@@ -18,11 +18,11 @@
   try{localStorage.setItem(viewKey,JSON.stringify({grade:grade.value,mode:testing?'quiz':'theory'}));}catch{}
  }
  let state=null,timer=null,armed=null,pauseAuto=false;
- const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
- const ordered=ids=>shuffle([...ids]).sort((a,b)=>questions.get(a).difficulty-questions.get(b).difficulty);
+ const shuffle=a=>TestCore.shuffle(a);
+ const ordered=ids=>TestCore.ordered(ids,id=>questions.get(id).difficulty);
  const key=()=>`it-quiz-v1:${location.pathname}:${grade.value}`;
  const fresh=()=>({order:ordered([...questions.keys()]),pos:0,correct:[],wrong:[],review:false,choice:null,options:[],locked:false});
- function save(){if(!hasQuiz()||!state)return;try{localStorage.setItem(key(),JSON.stringify({signature,state}));}catch{}}
+ function save(){if(!hasQuiz()||!state)return;if(state.pos<state.order.length){state.answers??={};state.answers[state.order[state.pos]]={choice:state.choice,options:[...state.options],locked:state.locked};}try{localStorage.setItem(key(),JSON.stringify({signature,state}));}catch{}}
  function valid(s){
   const unique=a=>Array.isArray(a)&&new Set(a).size===a.length&&a.every(id=>questions.has(id));
   if(!s||!unique(s.order)||!s.order.length||!unique(s.correct)||!unique(s.wrong)||s.correct.some(id=>s.wrong.includes(id)))return false;
@@ -49,7 +49,7 @@
   el('right').textContent=state.correct.length;el('wrong').textContent=state.wrong.length;
   const done=state.pos>=state.order.length;
   el('quizArea').hidden=done;el('quizFinish').hidden=!done;
-  if(done){el('finishTitle').textContent=state.wrong.length?'Bạn đã hoàn thành phần này.':'Chúc mừng! Bạn đã trả lời đúng tất cả câu hỏi! 🎉';el('score').textContent=`Đúng ${state.correct.length} / ${questions.size} câu có thể chấm; còn ${state.wrong.length} câu sai.`;el('reviewPrompt').hidden=!state.wrong.length;save();return;}
+  if(done){el('score').hidden=true;el('finishTitle').textContent=state.wrong.length?'Bạn đã hoàn thành phần này.':'Chúc mừng! Bạn đã trả lời đúng tất cả câu hỏi! 🎉';el('score').textContent=`Đúng ${state.correct.length} / ${questions.size} câu có thể chấm; còn ${state.wrong.length} câu sai.`;el('reviewPrompt').hidden=!state.wrong.length;save();return;}
   const q=question();
   if(!state.options.length)state.options=shuffle([0,1,2,3]);
   el('question').textContent=q.prompt;
@@ -76,17 +76,14 @@
  });
  el('next').addEventListener('click',next);
  el('reviewWrong').addEventListener('click',()=>{if(!state.wrong.length)return;stop();state.order=ordered(state.wrong);state.pos=0;state.review=true;armed=null;pauseAuto=false;state.choice=null;state.options=[];state.locked=false;render();});
- el('resetTest').addEventListener('click',()=>{if(!confirm('Làm lại bài kiểm tra? Tiến độ và kết quả đã lưu sẽ được đặt lại.'))return;stop();armed=null;pauseAuto=false;state=fresh();render();});
- // Match Math 11's shortcuts on the correct/incorrect counters.
- el('rightStat').addEventListener('click',()=>{
-  if(el('quiz').hidden||!state||state.pos>=state.order.length)return;
-  stop();const token=state.order[state.pos]+':'+state.pos,advance=armed===token;
-  state.locked=false;state.choice=state.options.indexOf(question().answer);pauseAuto=true;render();armed=token;
-  if(advance){el('quizForm').dispatchEvent(new Event('submit',{cancelable:true}));next();armed=null;}
- });
- el('wrongStat').addEventListener('click',()=>{
-  if(el('quiz').hidden||!state||state.pos<=0)return;
-  stop();state.pos--;state.choice=null;state.options=[];state.locked=false;armed=null;pauseAuto=false;render();
+ el('resetTest').addEventListener('click',()=>{if(!confirm(TestCore.resetMessage))return;stop();armed=null;pauseAuto=false;state=fresh();render();});
+ bindTestCounters({right:el('rightStat'),wrong:el('wrongStat'),
+ token:()=>grade.value+':'+state.pos+':'+state.order[state.pos],
+ available:()=>!el('quiz').hidden&&!!state&&state.pos<state.order.length,
+ isCorrect:()=>state.choice!==null&&state.options[state.choice]===question().answer,
+ show:()=>{stop();state.locked=false;state.choice=state.options.indexOf(question().answer);pauseAuto=true;render();},
+ advance:()=>{el('quizForm').dispatchEvent(new Event('submit',{cancelable:true}));next();},
+ previous:()=>{if(el('quiz').hidden||!state||state.pos<=0)return;stop();save();const saved=state.answers?.[state.order[state.pos-1]];state.pos--;state.choice=saved?.choice??null;state.options=saved?.options?.length?[...saved.options]:[];state.locked=saved?.locked||false;pauseAuto=state.locked;render();}
  });
  function view(){stop();const testing=location.hash==='#lam-bai'&&hasQuiz();
   for(const value of ['10','11','12','thpt'])el(`grade-${value}`).hidden=value!==grade.value||testing;
