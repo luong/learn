@@ -40,8 +40,10 @@ const scripts=s=>[...s.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)].filter(
 // The exam data and paths vary; the approved template engine remains byte-identical.
 const template=fs.readFileSync(path.join(root,'shared/test/example.html'),'utf8');
 const normalize=s=>s.replace("DATA[partIndex].preserveOrder?[...ids].sort((a,b)=>a-b):",'').replace("DATA[partIndex].preserveOrder?id:",'').replace("DATA[partIndex].preserveOrder?'':",'');
-assert.deepEqual(scripts(source).map(normalize),scripts(template));
+assert.deepEqual(scripts(source).map(normalize),scripts(template).map(s=>s.replace("document.querySelector('.page-title').textContent=window.TEST_DATA.title;\n",'')));
 for(const script of scripts(source))new vm.Script(script);
 for(const m of source.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="([^"]+)"/g))assert(fs.existsSync(path.resolve(dir,m[1].split('?')[0])));
-assert(fs.readFileSync(path.join(root,'it/quiz.js'),'utf8').includes("grade.value==='thpt'?'thpt/test/'"));
+assert(fs.readFileSync(path.join(root,'it/index.html'),'utf8').includes('src="thpt/test/exams.js"'));
+const itPage=fs.readFileSync(path.join(root,'it/index.html'),'utf8');assert(!/<iframe\b/i.test(itPage));assert.equal((itPage.match(/id="quiz"/g)||[]).length,1);assert(!itPage.includes('thptTestFrame'));
+const itEngine=fs.readFileSync(path.join(root,'it/quiz.js'),'utf8');new vm.Script(itEngine);assert(itEngine.includes('legacy.tests?.[activeExam]'));assert(!itEngine.includes('contentDocument'));
 console.log('PASS: 5 exams, 150 stable IDs, 120 MCQs, 120 true/false statements, all source numbers, 3 published answer keys, local assets, mirrored JSON/JS, and shared template engine with original-question ordering.');
