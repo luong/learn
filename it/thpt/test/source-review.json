@@ -1,0 +1,90 @@
+{
+  "sources": [
+    {
+      "exam": "2026-chinh-thuc",
+      "pdf": "../2026/de-chinh-thuc/tin-hoc.pdf",
+      "questions": 30,
+      "mcq": 24,
+      "truefalse": 6,
+      "statements": 24
+    },
+    {
+      "exam": "2026-ha-noi",
+      "pdf": "../2026/de-thi-thu/ha-noi/tin-hoc.pdf",
+      "questions": 30,
+      "mcq": 24,
+      "truefalse": 6,
+      "statements": 24
+    },
+    {
+      "exam": "2026-an-giang",
+      "pdf": "../2026/de-thi-thu/an-giang/tin-hoc.pdf",
+      "questions": 30,
+      "mcq": 24,
+      "truefalse": 6,
+      "statements": 24
+    },
+    {
+      "exam": "2025-chinh-thuc",
+      "pdf": "../2025/de-chinh-thuc/tin-hoc.pdf",
+      "questions": 30,
+      "mcq": 24,
+      "truefalse": 6,
+      "statements": 24
+    },
+    {
+      "exam": "2025-tham-khao",
+      "pdf": "../2025/de-tham-khao/tin-hoc.pdf",
+      "questions": 30,
+      "mcq": 24,
+      "truefalse": 6,
+      "statements": 24
+    }
+  ],
+  "issues": [
+    {
+      "question": "2026-ha-noi-I-18",
+      "sourceNumber": "I.18",
+      "note": "Đáp án công bố là “1 <= x and x <= 10”. Với giả thiết x thuộc [1, 10], biểu thức “x >= 1 or x <= 10” cũng cho True; chấp nhận cả hai theo đúng cách hỏi, không thay dữ kiện.",
+      "acceptedAnswers": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "question": "2026-an-giang-II-2",
+      "sourceNumber": "II.2c",
+      "note": "Giữ nguyên mã của đề. Trình duyệt có thể vẫn hiển thị danh sách, nhưng a là con trực tiếp của ul không đúng cấu trúc HTML chuẩn và đoạn này chưa đáp ứng yêu cầu bỏ gạch chân mặc định. Ý này không chấm tự động vì cách hỏi chưa phân biệt kết quả hiển thị với cấu trúc hợp lệ."
+    }
+  ],
+  "userDecisions": [
+    {
+      "question": "2026-an-giang-I-01",
+      "sourceNumber": "I.1",
+      "answer": "size.",
+      "note": "Theo yêu cầu người dùng: bỏ lưu ý và chỉ chấm size là đúng; đây là phương án B trong ảnh, A trong PDF gốc."
+    },
+    {
+      "question": "2025-tham-khao-I-03",
+      "sourceNumber": "I.3",
+      "answer": "Sao lưu dữ liệu của máy tính cá nhân ra thiết bị nhớ ngoài.",
+      "note": "Bỏ lưu ý và chỉ chấm đáp án C theo đáp án kèm PDF gốc; tương ứng B trong ảnh người dùng."
+    },
+    {
+      "question": "2025-tham-khao-I-10",
+      "sourceNumber": "I.10",
+      "answer": "background-color",
+      "note": "Bỏ lưu ý và chỉ chấm background-color theo đáp án kèm PDF; tương ứng B trong ảnh người dùng."
+    }
+  ],
+  "verifiedAgainstTextbook": [
+    {
+      "question": "2026-an-giang-I-05",
+      "answer": "Sóng vô tuyến điện",
+      "source": "/Users/luong/Desktop/12.pdf",
+      "printedPage": 15,
+      "pdfPage": 17,
+      "section": "Bài 3, mục b) Wireless Access Point"
+    }
+  ]
+}

@@ -6,6 +6,7 @@
  let questions=new Map(),signature='';
  const viewKey=`it-view-v1:${location.pathname}`;
  function restoreView(){
+  if(location.hash==='#thpt'){grade.value='thpt';return;}
   try{
    const saved=JSON.parse(localStorage.getItem(viewKey));
    if(!saved||!['10','11','12','thpt'].includes(saved.grade))return;
@@ -87,7 +88,7 @@
  });
  function view(){stop();const testing=location.hash==='#lam-bai'&&hasQuiz();
   for(const value of ['10','11','12','thpt'])el(`grade-${value}`).hidden=value!==grade.value||testing;
-  document.body.classList.toggle('quiz-mode',testing);el('quiz').hidden=!testing;link.hidden=!hasQuiz();el('quiz').setAttribute('aria-label',`Kiểm tra Tin học ${grade.value}`);link.textContent=testing?'Học lý thuyết':'Bắt đầu làm bài';link.href=testing?'#ly-thuyet':'#lam-bai';
+  document.body.classList.toggle('quiz-mode',testing);el('quiz').hidden=!testing;link.hidden=!hasQuiz()&&grade.value!=='thpt';el('quiz').setAttribute('aria-label',`Kiểm tra Tin học ${grade.value}`);link.textContent=testing?'Học lý thuyết':'Bắt đầu làm bài';link.href=grade.value==='thpt'?'thpt/test/':testing?'#ly-thuyet':'#lam-bai';
   document.title=grade.value==='thpt'?'THPT · Đề thi Tin học':`Tin học ${grade.value} · ${testing?'Làm bài':'Tóm tắt kiến thức'}`;saveView(testing);if(testing)render();
  }
  grade.addEventListener('change',()=>{stop();load();if(location.hash==='#lam-bai'&&!hasQuiz())history.replaceState(null,'','#ly-thuyet');view();});
