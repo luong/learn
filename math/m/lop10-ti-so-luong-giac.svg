@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img" aria-labelledby="title desc">
+  <title id="title">Tỉ số lượng giác trong tam giác vuông ABC</title>
+  <desc id="desc">Tam giác ABC vuông tại A. Xét góc B: AC là cạnh đối, AB là cạnh kề, BC là cạnh huyền.</desc>
+  <path d="M290 210H262A28 28 0 0 1 267.4 193.6Z" fill="#dbeafe"/>
+  <path d="M70 210V50L290 210Z" fill="none" stroke="#1b2738" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M70 192H88V210" fill="none" stroke="#65748b" stroke-width="1.8"/>
+  <path d="M262 210A28 28 0 0 1 267.4 193.6" fill="none" stroke="#2364aa" stroke-width="1.8"/>
+  <g font-family="system-ui, sans-serif" font-size="18" fill="#1b2738">
+    <text x="51" y="226">A</text><text x="299" y="226">B</text><text x="51" y="46">C</text>
+    <text x="180" y="242" text-anchor="middle">Kề (AB)</text>
+    <text transform="translate(41 132) rotate(-90)" text-anchor="middle">Đối (AC)</text>
+    <text transform="translate(187 112) rotate(36)" text-anchor="middle">Huyền (BC)</text>
+  </g>
+</svg>
