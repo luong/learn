@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiếng Anh · Đề thi THPT</title>
+<style>
+:root{color-scheme:light;--ink:#1b2738;--muted:#65748b;--blue:#2364aa;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:var(--ink);font:18px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:980px;margin:auto;padding:22px 18px 48px}.exam-picker{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}.exam-picker label{font-weight:700;white-space:nowrap}select{min-width:220px;max-width:100%;height:50px;border:1px solid var(--line);border-radius:10px;padding:10px 40px 10px 14px;background:#fff;color:var(--ink);font:600 18px system-ui}.exam-progress{margin-left:auto;color:var(--muted);font-size:15px}.paper{padding:28px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px #19385d0b}h1{font-size:24px;line-height:1.4;margin:0 0 24px}.reading{margin:24px 0}.reading p{margin:9px 0}.reading .instruction{font-weight:650}.question{min-width:0;margin:24px 0;padding:0;border:0;scroll-margin-top:20px}.question legend{display:block;width:100%;padding:0;margin:0 0 10px;line-height:1.65}.question-number{font-weight:700}.stem-line{display:block}.choices{display:grid;gap:8px}.choice{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;line-height:1.6}.choice input{flex:none;width:18px;height:18px;margin:5px 0 0;accent-color:var(--blue)}.choice:has(input:checked){border-color:var(--blue);background:#f0f6ff}.choice:hover{border-color:#8bb2df}.choice>span{min-width:0;overflow-wrap:anywhere}.choice-letter{font-weight:650;margin-right:5px}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px auto 0}button{border:0;border-radius:10px;padding:12px 18px;font:650 17px system-ui;cursor:pointer;background:#eaf0f7;color:var(--ink)}button.primary{background:var(--blue);color:white}:is(select,button,input,a):focus-visible{outline:3px solid #8bb2df;outline-offset:3px}[hidden]{display:none!important}.source-image{max-width:100%;height:auto;display:block;margin:16px auto}html{scrollbar-gutter:stable}.back-top{position:fixed;right:18px;bottom:18px;border-radius:50%;width:46px;height:46px;padding:0;background:var(--blue);color:#fff;box-shadow:0 4px 16px #19385d33;font-size:24px}u{text-underline-offset:3px}@media(max-width:600px){main{padding:18px 12px 36px}.paper{padding:14px}.exam-progress{margin-left:0;font-size:14px;flex-basis:100%}.exam-picker{gap:10px}.choice{padding:10px 12px}.exam-picker select{flex:1;min-width:0}body{font-size:17px}h1{font-size:21px}}@media print{body{background:white}main{padding:0;max-width:none}.exam-picker,.actions,.back-top{display:none}.paper{padding:0;border:0;box-shadow:none}.question{break-inside:avoid}.choice{border:0;padding:2px 0}}
+/* Compact toolbar with a separate floating question rail. */
+main{max-width:1080px;padding:6px 96px 48px 18px}
+.exam-header{position:sticky;top:0;z-index:20;display:flex;flex-direction:column;gap:5px;padding:5px 0 6px;margin-bottom:8px;border-bottom:1px solid var(--line);background:#f3f6fb;box-shadow:0 5px 10px -8px #19385d66;line-height:1}
+.exam-header .exam-picker{display:flex;align-items:center;flex-wrap:nowrap;width:100%;gap:8px;margin:0;min-width:0}
+.exam-header .exam-picker label{flex:none;font-size:14px}
+.exam-header select{flex:0 1 220px;min-width:0;height:34px;padding:0 26px 0 10px;border-radius:6px;font-size:15px;line-height:32px}
+.exam-header .exam-progress{flex:none;margin:0;font-size:14px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.exam-header .header-submit{flex:none;height:34px;padding:0 12px;border-radius:6px;font-size:14px;line-height:34px;white-space:nowrap}
+.question-nav{position:fixed;top:calc(var(--exam-header-height,35px) + 14px);right:max(12px,calc((100vw - 1080px)/2 + 18px));z-index:15;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:24px;align-content:start;align-items:center;width:66px;max-height:calc(100dvh - var(--exam-header-height,35px) - 86px);padding:6px;gap:4px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;border:1px solid var(--line);border-radius:9px;background:#fff;box-shadow:0 4px 18px #19385d12}
+.question-nav::-webkit-scrollbar{display:none}
+.question-link{display:flex;align-items:center;justify-content:center;justify-self:center;width:24px;height:24px;border:1px solid #c5cfdd;border-radius:4px;padding:0;background:#eaf0f7;color:#46556b;font:650 11px/1 system-ui}
+.question-link.is-answered{border-color:var(--blue);background:var(--blue);color:#fff}
+.question-link:hover{border-color:var(--blue)}
+.question-link.is-correct,.question-link.is-correct:hover{border-color:#28794b;background:#28794b;color:#fff}
+.question-link.is-wrong,.question-link.is-wrong:hover{border-color:#bd3b35;background:#bd3b35;color:#fff}
+.question-link:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.nav-legend{display:flex;align-items:center;flex:none;gap:10px;margin:0 0 0 auto;color:var(--muted);font-size:12px;line-height:1;white-space:nowrap}
+.nav-legend>span{display:inline-flex;align-items:center;gap:4px}
+.nav-legend i{display:inline-block;flex:none;width:10px;height:10px;border:1px solid #c5cfdd;border-radius:2px;background:#eaf0f7}
+.nav-legend .answered-key{background:var(--blue);border-color:var(--blue)}
+.nav-legend button.answered-key{display:inline-block;flex:none;width:12px;height:12px;padding:0;border:1px solid var(--blue);border-radius:2px;touch-action:manipulation;cursor:default}
+.choice-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.choice-row.is-compact{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reading{overflow-wrap:anywhere}
+.paper>.reading:first-child,.paper>.reading:first-child>p:first-child,.paper>.question:first-child{margin-top:0}
+.test-dialog{width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow:auto;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 24px 80px #14253d33;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.test-dialog::backdrop{background:#14253d66;backdrop-filter:blur(3px)}
+html:has(.test-dialog[open]){overflow:hidden}
+.dialog-content{padding:24px}
+.dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dialog-heading h2{margin:0;font-size:22px;line-height:1.4}
+.dialog-close{flex:none;width:32px;height:32px;padding:0;border-radius:50%;background:#f0f3f8;color:var(--muted);font-size:23px;line-height:1}
+.dialog-message{margin:16px 0 0;color:var(--muted)}
+.result-totals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.score-card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 12px;border:1px solid;border-radius:14px}
+.score-card strong{font-size:34px;line-height:1.2;font-variant-numeric:tabular-nums}
+.score-card span{font-size:14px}
+.score-correct{border-color:#c9e6d3;background:#edf8f0;color:#28794b}
+.score-wrong{border-color:#f0d1ce;background:#fff2f0;color:#bd3b35}
+.dialog-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:24px}
+.dialog-actions button{min-height:40px;padding:9px 16px;font-size:15px}
+@media(max-width:420px){.dialog-content{padding:20px}.dialog-heading h2{font-size:20px}}
+.question{scroll-margin-top:calc(var(--exam-header-height,220px) + 16px)}
+@media(max-width:900px){.nav-legend .legend-label{display:none}}
+@media(max-width:600px){main{padding:6px 76px 36px 10px}.question-nav{right:8px;width:56px;grid-auto-rows:22px;padding:4px;gap:3px}.question-link{width:22px;height:22px;font-size:10px}.exam-header .exam-picker{gap:6px}.exam-header .exam-picker label{display:none}.exam-header select{flex:1;min-width:0;height:32px;font-size:14px}.exam-header .header-submit{height:32px;padding:0 8px;font-size:12px;line-height:32px}.exam-header .exam-progress{font-size:12px}.nav-legend{gap:5px;margin-left:0}}
+@media print{main{padding:0}.exam-header,.question-nav{display:none}}
+</style>
+<script src="exams.js" defer></script><script src="answer-keys.js" defer></script><script src="index.js" defer></script>
+</head>
+<body><main>
+<header id="examHeader" class="exam-header">
+<div class="exam-picker"><label for="exam">Đề thi</label><select id="exam" aria-label="Đề thi"></select><div class="nav-legend"><span title="Chưa trả lời"><i aria-hidden="true"></i><span class="legend-label">Chưa trả lời</span></span><span><button id="revealAnswers" class="answered-key" type="button" aria-label="Chọn tất cả đáp án đúng khi nhấn hai lần"></button><span class="legend-label">Đã trả lời</span></span></div><span id="progress" class="exam-progress" role="status" aria-live="polite"></span><button class="primary header-submit" type="submit" form="examForm">Hoàn tất</button></div>
+</header>
+<nav id="questionNav" class="question-nav" aria-label="Danh sách câu hỏi"></nav>
+<form id="examForm"><article id="paper" class="paper" lang="en"></article><div class="actions"><button id="reset" type="button">Làm lại</button></div></form>
+</main><button id="backTop" class="back-top" type="button" aria-label="Về đầu trang" hidden>↑</button>
+<dialog id="testDialog" class="test-dialog" aria-labelledby="dialogTitle" aria-describedby="dialogMessage">
+<div class="dialog-content">
+<div class="dialog-heading"><h2 id="dialogTitle"></h2><button id="dialogClose" class="dialog-close" type="button" aria-label="Đóng">×</button></div>
+<div id="resultTotals" class="result-totals" hidden><div class="score-card score-correct"><strong id="correctCount">0</strong><span>Câu đúng</span></div><div class="score-card score-wrong"><strong id="wrongCount">0</strong><span>Câu sai</span></div></div>
+<p id="dialogMessage" class="dialog-message"></p>
+<div class="dialog-actions"><button id="dialogCancel" type="button" hidden>Để sau</button><button id="dialogPrimary" class="primary" type="button" autofocus>Đóng</button></div>
+</div></dialog>
+</body></html>
