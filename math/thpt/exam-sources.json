@@ -1,0 +1,122 @@
+[
+  {
+    "id": "2026-de-chinh-thuc",
+    "pdf": "2026/de-chinh-thuc/toan.pdf",
+    "code": "0107"
+  },
+  {
+    "id": "2024-de-chinh-thuc",
+    "pdf": "2024/de-chinh-thuc/toan.pdf",
+    "code": "122"
+  },
+  {
+    "id": "2025-de-chinh-thuc",
+    "pdf": "2025/de-chinh-thuc/toan.pdf",
+    "code": "0124"
+  },
+  {
+    "id": "2025-de-tham-khao",
+    "pdf": "2025/de-tham-khao/toan.pdf",
+    "code": "tham-khao"
+  },
+  {
+    "id": "2026-de-thi-thu-an-giang",
+    "pdf": "2026/de-thi-thu/an-giang/toan.pdf",
+    "code": "0102"
+  },
+  {
+    "id": "2026-de-thi-thu-bac-ninh",
+    "pdf": "2026/de-thi-thu/bac-ninh/toan.pdf",
+    "code": "0107"
+  },
+  {
+    "id": "2026-de-thi-thu-can-tho",
+    "pdf": "2026/de-thi-thu/can-tho/toan.pdf",
+    "code": "0112"
+  },
+  {
+    "id": "2026-de-thi-thu-cao-bang",
+    "pdf": "2026/de-thi-thu/cao-bang/toan.pdf",
+    "code": "0101"
+  },
+  {
+    "id": "2026-de-thi-thu-dien-bien",
+    "pdf": "2026/de-thi-thu/dien-bien/toan.pdf",
+    "code": "0109"
+  },
+  {
+    "id": "2026-de-thi-thu-dong-thap",
+    "pdf": "2026/de-thi-thu/dong-thap/toan.pdf",
+    "code": "0120"
+  },
+  {
+    "id": "2026-de-thi-thu-gia-lai",
+    "pdf": "2026/de-thi-thu/gia-lai/toan.pdf",
+    "code": "0109"
+  },
+  {
+    "id": "2026-de-thi-thu-ha-noi",
+    "pdf": "2026/de-thi-thu/ha-noi/toan.pdf",
+    "code": "1304"
+  },
+  {
+    "id": "2026-de-thi-thu-ha-tinh",
+    "pdf": "2026/de-thi-thu/ha-tinh/toan.pdf",
+    "code": "0101"
+  },
+  {
+    "id": "2026-de-thi-thu-hue",
+    "pdf": "2026/de-thi-thu/hue/toan.pdf",
+    "code": "1001"
+  },
+  {
+    "id": "2026-de-thi-thu-hung-yen",
+    "pdf": "2026/de-thi-thu/hung-yen/toan.pdf",
+    "code": "0103"
+  },
+  {
+    "id": "2026-de-thi-thu-lam-dong",
+    "pdf": "2026/de-thi-thu/lam-dong/toan.pdf",
+    "code": "0101"
+  },
+  {
+    "id": "2026-de-thi-thu-nghe-an",
+    "pdf": "2026/de-thi-thu/nghe-an/toan.pdf",
+    "code": "0115"
+  },
+  {
+    "id": "2026-de-thi-thu-ninh-binh",
+    "pdf": "2026/de-thi-thu/ninh-binh/toan.pdf",
+    "code": "0107"
+  },
+  {
+    "id": "2026-de-thi-thu-phu-tho",
+    "pdf": "2026/de-thi-thu/phu-tho/toan.pdf",
+    "code": "1008"
+  },
+  {
+    "id": "2026-de-thi-thu-son-la",
+    "pdf": "2026/de-thi-thu/son-la/toan.pdf",
+    "code": "0101"
+  },
+  {
+    "id": "2026-de-thi-thu-thai-nguyen",
+    "pdf": "2026/de-thi-thu/thai-nguyen/toan.pdf",
+    "code": "0124"
+  },
+  {
+    "id": "2026-de-thi-thu-thanh-hoa",
+    "pdf": "2026/de-thi-thu/thanh-hoa/toan.pdf",
+    "code": "1112"
+  },
+  {
+    "id": "2026-de-thi-thu-tuyen-quang",
+    "pdf": "2026/de-thi-thu/tuyen-quang/toan.pdf",
+    "code": "0110"
+  },
+  {
+    "id": "2026-de-thi-thu-vinh-long",
+    "pdf": "2026/de-thi-thu/vinh-long/toan.pdf",
+    "code": "0103"
+  }
+]

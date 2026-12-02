@@ -1,0 +1,11 @@
+.paper .reading .instruction,.paper>.reading:first-child{font-weight:650}
+.data-table{max-width:100%;margin:14px 0}
+.data-table table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5;table-layout:fixed}
+.data-table :is(th,td){padding:8px 5px;border:1px solid var(--line);text-align:center;overflow-wrap:anywhere}
+.data-table th{font-weight:600;background:#f3f6fb}
+.paper .source-image{max-width:min(100%,620px);max-height:420px;object-fit:contain}
+.paper .reading{font-weight:650}
+@media(max-width:600px){.data-table table{font-size:12px}.data-table :is(th,td){padding:5px 2px}.paper math{font-size:1em}}
+
+.exam-masthead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;text-align:center;font-weight:400;line-height:1.45;padding-bottom:14px;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.exam-masthead{grid-template-columns:1fr;gap:10px;font-size:14px}}
