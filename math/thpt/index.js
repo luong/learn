@@ -1,7 +1,6 @@
 'use strict';
 FullPageTest.mount({
  root:'#fullTest',title:'Toán · Thi THPT',selectorLabel:'Đề thi',questionLabel:'Câu',lang:'vi',
- reviewAnswers:true,
  storagePrefix:'math-thpt-full-exams-v1:',
  exams:window.MATH_THPT_EXAMS,answerKeys:window.MATH_THPT_ANSWER_KEYS
 });

@@ -25,4 +25,4 @@ Câu Đúng/Sai: giữ nguyên thứ tự a, b, c, d theo đề gốc; cột Đ�
 
 ## Mẫu hiện toàn bộ đề trên một trang
 
-Khi yêu cầu giao diện giống tiếng Anh (hiện hết câu, bảng số câu nổi, Hoàn tất và dialog kết quả), dùng template riêng tại [`full-page/example.html`](full-page/example.html). Hướng dẫn và dữ liệu mẫu Toán/Tin học ở [`full-page/TEMPLATE.md`](full-page/TEMPLATE.md). `en/index.html` đang dùng chung engine này. Khung hiện từng câu ở trên vẫn giữ nguyên cho các trang đang sử dụng.
+Khi yêu cầu giao diện giống tiếng Anh (hiện hết câu, bảng số câu nổi, Hoàn tất và dialog kết quả), dùng template riêng tại [`full-page/example.html`](full-page/example.html). Hướng dẫn và dữ liệu mẫu Toán/Tin học ở [`full-page/TEMPLATE.md`](full-page/TEMPLATE.md). `en/thpt/index.html` đang dùng chung engine này. Khung hiện từng câu ở trên vẫn giữ nguyên cho các trang đang sử dụng.

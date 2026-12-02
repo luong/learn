@@ -45,8 +45,8 @@ nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
 
 body{font-size:18px}#prompt{font-size:clamp(19px,4vw,24px)}#instruction,#ipa{font-size:16px}
 body{font-size:18px}#prompt{font-size:clamp(19px,4vw,24px)}#instruction,#ipa{font-size:16px}</style>
-<link rel="stylesheet" href="../shared/test/test.css?v=e23bf78abb">
-<script src="../shared/test/core.js?v=b5f4fc3102"></script>
+<link rel="stylesheet" href="../../shared/test/test.css?v=e23bf78abb">
+<script src="../../shared/test/core.js?v=b5f4fc3102"></script>
 </head>
 <body>
 <main>
@@ -295,7 +295,7 @@ render();
 <script>
 // Persist each test independently, including unfinished answers.
 (()=>{
- const key='quiz-progress-v2:'+location.pathname;
+ const key='quiz-progress-v2:'+location.pathname.replace(/\/thpt(?=\/test[12]\.html$)/,'');
  let store;try{store=JSON.parse(localStorage.getItem(key))||{tests:{}}}catch{store={tests:{}}}
  let restoring=false,active=null;
  const signature=value=>{let h=2166136261;for(const c of JSON.stringify(value))h=Math.imul(h^c.charCodeAt(0),16777619);return String(h>>>0)};
@@ -344,5 +344,5 @@ render();
  previous:()=>{const r=current();if(r.index<=0)return;remember();r.index--;const q=r.questions[r.index],saved=r.answers?.[q.type+':'+q.id];r.selected=saved?.selected??null;r.checked=saved?.checked||false;render();}
  });
 })();
-</script><script src="../shared/test/legacy-ui.js?v=f29983b50f"></script></body>
+</script><script src="../../shared/test/legacy-ui.js?v=f29983b50f"></script></body>
 </html>

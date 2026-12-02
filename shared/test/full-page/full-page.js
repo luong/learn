@@ -4,10 +4,10 @@ window.FullPageTest=Object.freeze({mount(config){
  if(!root)throw new Error('FullPageTest: missing root');
  root.innerHTML=`<main>
 <header id="examHeader" class="exam-header">
-<div class="exam-picker"><label for="exam">Đề thi</label><select id="exam" aria-label="Đề thi"></select><div class="nav-legend"><span title="Chưa trả lời"><i aria-hidden="true"></i><span class="legend-label">Chưa trả lời</span></span><span><button id="revealAnswers" class="answered-key" type="button" aria-label="Chọn tất cả đáp án đúng khi nhấn hai lần"></button><span class="legend-label">Đã trả lời</span></span></div><span id="progress" class="exam-progress" role="status" aria-live="polite"></span><button class="primary header-submit" type="submit" form="examForm">Hoàn tất</button></div>
+<div class="exam-picker"><label for="exam">Đề thi</label><select id="exam" aria-label="Đề thi"></select><button class="primary header-submit" type="submit" form="examForm">Hoàn tất</button></div>
 </header>
 <nav id="questionNav" class="question-nav" aria-label="Danh sách câu hỏi"></nav>
-<form id="examForm"><article id="paper" class="paper"></article>${config.reviewAnswers?'':'<div class="actions"><button id="reset" type="button">Làm lại</button></div>'}</form>
+<form id="examForm"><article id="paper" class="paper"></article></form>
 </main><button id="backTop" class="back-top" type="button" aria-label="Về đầu trang" hidden>↑</button>
 <dialog id="testDialog" class="test-dialog" aria-labelledby="dialogTitle" aria-describedby="dialogMessage">
 <div class="dialog-content">
@@ -18,14 +18,14 @@ window.FullPageTest=Object.freeze({mount(config){
 </div></dialog>
 `;
  const $=id=>root.querySelector(`[id="${id}"]`);
- const exams=config.exams,select=$('exam'),paper=$('paper'),progress=$('progress');
+ const exams=config.exams,select=$('exam'),paper=$('paper');
  const header=$('examHeader'),navigation=$('questionNav');
  const submitButton=header.querySelector('.header-submit');
  const dialog=$('testDialog'),dialogPrimary=$('dialogPrimary'),dialogCancel=$('dialogCancel');
- const path=location.pathname.replace(/\/index\.html$/,'/'),key=(config.storagePrefix||'full-page-tests-v1:')+path;
+ const path=config.storagePath??location.pathname.replace(/\/index\.html$/,'/'),key=(config.storagePrefix||'full-page-tests-v1:')+path;
  let store;try{store=JSON.parse(localStorage.getItem(key)||'null')}catch{}
  if(!store||typeof store!=='object'||!store.tests)store={tests:{}};
- let active=null,scrollTimer,restoring=false,lastRevealTap=null,optionLayoutFrame,lastPaperWidth=0,dialogAction=null;
+ let active=null,scrollTimer,restoring=false,optionLayoutFrame,lastPaperWidth=0,dialogAction=null;
  const questionSignature=q=>q.kind&&q.kind!=='mcq'?JSON.stringify([q.kind,q.stem,q.statements,q.fields]):JSON.stringify([q.stem,q.options]);
  const questions=()=>active.blocks.filter(b=>b.type==='question');
  const complete=(q,value)=>q.kind==='truefalse'?Array.isArray(value)&&value.length===q.statements.length&&value.every(v=>typeof v==='boolean'):q.kind==='short'?Array.isArray(value)&&value.length===(q.fields?.length||1)&&value.every(v=>typeof v==='string'&&v.trim()!==''):typeof value==='string'&&Object.hasOwn(q.options,value);
@@ -55,16 +55,13 @@ window.FullPageTest=Object.freeze({mount(config){
   return grade;
  }
  function update(){
-  if(config.reviewAnswers){
-   const finished=state().submitted;
-   submitButton.type=finished?'button':'submit';
-   submitButton.textContent=finished?'Làm lại':'Hoàn tất';
-   for(const input of paper.querySelectorAll('input')){
-    if(input.type==='radio')input.disabled=finished;
-    else input.readOnly=finished;
-   }
+  const finished=state().submitted;
+  submitButton.type=finished?'button':'submit';
+  submitButton.textContent=finished?'Làm lại':'Hoàn tất';
+  for(const input of paper.querySelectorAll('input')){
+   if(input.type==='radio')input.disabled=finished;
+   else input.readOnly=finished;
   }
-  const answered=answeredCount();progress.textContent=`${answered}/${active.count}`;progress.setAttribute('aria-label',`Đã trả lời ${answered} / ${active.count} câu`);progress.title=`Đã trả lời ${answered} / ${active.count} câu`;
   const grade=state().graded?gradeAnswers():null,pending=new Set(state().retryQuestions||[]),correct=new Set(grade?.correct.filter(number=>!pending.has(number))),wrong=new Set(grade?.wrong.filter(number=>!pending.has(number)));
   for(const button of navigation.children){
    const number=Number(button.dataset.number),done=complete(questions().find(q=>q.number===number),state().answers[number]?.value),label=`Câu ${number}: ${correct.has(number)?'Đúng':wrong.has(number)?'Sai':done?'Đã trả lời':'Chưa trả lời'}`;
@@ -150,23 +147,21 @@ window.FullPageTest=Object.freeze({mount(config){
   });
   if(q.kind==='short'){
    const note=document.createElement('p');note.className='short-note';note.textContent=window.TestCore.shortAnswerNote;
-   if(config.reviewAnswers){
-    const input=field.querySelector('.answer-row:last-child .short-answer');
-    const entry=document.createElement('div');entry.className='short-entry';
-    input.before(entry);entry.append(note,input);
-   }else field.append(note);
+   const input=field.querySelector('.answer-row:last-child .short-answer');
+   const entry=document.createElement('div');entry.className='short-entry';
+   input.before(entry);entry.append(note,input);
   }
  }
  function paragraph(text,phrases){const p=document.createElement('p');appendContent(p,text,phrases);return p}
  function render(exam,restoreScroll=true){
-  restoring=true;clearTimeout(scrollTimer);lastRevealTap=null;active=exam;store.selected=exam.id;
+  restoring=true;clearTimeout(scrollTimer);active=exam;store.selected=exam.id;
   const old=store.tests[exam.id]||{},answers={};
   for(const q of exam.blocks.filter(b=>b.type==='question')){
    const saved=old.answers?.[q.number];if(saved&&saved.signature===questionSignature(q)&&validSaved(q,saved.value))answers[q.number]=saved;
   }
   const allComplete=exam.blocks.filter(b=>b.type==='question').every(q=>complete(q,answers[q.number]?.value));
   const retryQuestions=Array.isArray(old.retryQuestions)?old.retryQuestions.filter(number=>Number.isInteger(number)&&number>=1&&number<=exam.count):[];
-  store.tests[exam.id]={answers,scroll:old.scroll||0,submitted:!!old.submitted&&allComplete,graded:retryQuestions.length?false:!!old.graded||(!!old.submitted&&allComplete),retryQuestions,reviewed:!!config.reviewAnswers&&!!old.reviewed&&!!old.submitted&&allComplete};
+  store.tests[exam.id]={answers,scroll:old.scroll||0,submitted:!!old.submitted&&allComplete,graded:retryQuestions.length?false:!!old.graded||(!!old.submitted&&allComplete),retryQuestions,reviewed:!!old.reviewed&&!!old.submitted&&allComplete};
   select.value=exam.id;select.title=exam.title;document.title=`${config.title||'Bài kiểm tra'} · ${exam.title}`;paper.replaceChildren();navigation.replaceChildren();
   for(const block of exam.blocks){
    if(block.type==='text'){
@@ -250,24 +245,10 @@ window.FullPageTest=Object.freeze({mount(config){
   scheduleChoiceLayout();persist();
  }
  function showResult(grade){
-  if(config.reviewAnswers){
-   showDialog({title:'Kết quả bài làm',stats:{correct:grade.correct.length,wrong:grade.wrong.length},singleAction:true,primary:'Xem đáp án',action:showAnswerReview});
-   return;
-  }
-  const hasWrong=grade.wrong.length>0;
-  showDialog({title:'Kết quả bài làm',message:hasWrong?'Bạn có muốn sửa các câu sai không?':'Bạn đã trả lời đúng tất cả các câu.',stats:{correct:grade.correct.length,wrong:grade.wrong.length},primary:hasWrong?'Sửa câu sai':'Đóng',secondary:hasWrong?'Để sau':null,action:hasWrong?retryWrongAnswers:null});
- }
- function retryWrongAnswers(){
-  const grade=gradeAnswers();if(!grade)return;
-  state().retryQuestions=grade.wrong;
-  for(const number of grade.wrong){
-   delete state().answers[number];
-   for(const input of $(`question-${number}`).querySelectorAll('input')){if(input.type==='radio')input.checked=false;else input.value='';}
-  }
-  state().submitted=false;state().graded=false;state().scroll=window.scrollY;update();persist();
+  showDialog({title:'Kết quả bài làm',stats:{correct:grade.correct.length,wrong:grade.wrong.length},singleAction:true,primary:'Xem đáp án',action:showAnswerReview});
  }
  function fillCorrectAnswers(){
-  if(config.reviewAnswers&&state().submitted)return;
+  if(state().submitted)return;
   const key=answerKey(),answers=key?.answers;
   if(!key){showDialog({title:'Chưa có đáp án',message:'Đề này chưa có dữ liệu đáp án.'});return;}
   for(const question of active.blocks.filter(block=>block.type==='question')){
@@ -279,30 +260,21 @@ window.FullPageTest=Object.freeze({mount(config){
   }
   update();persist();
  }
- if(config.reviewAnswers){
-  header.querySelector('.nav-legend').remove();
-  progress.hidden=true;
-  const label=header.querySelector('label[for=exam]');
-  label.classList.add('exam-reveal-label');
-  label.addEventListener('click',event=>event.preventDefault());
-  label.addEventListener('dblclick',fillCorrectAnswers);
- }else $('revealAnswers').addEventListener('click',()=>{
-  const now=performance.now();
-  if(lastRevealTap!==null&&now-lastRevealTap<=500){lastRevealTap=null;fillCorrectAnswers()}else lastRevealTap=now;
- });
+ const label=header.querySelector('label[for=exam]');
+ label.classList.add('exam-reveal-label');
+ label.addEventListener('click',event=>event.preventDefault());
+ label.addEventListener('dblclick',fillCorrectAnswers);
  $('exam').setAttribute('aria-label',config.selectorLabel||'Đề thi');root.querySelector('label[for=exam]').textContent=config.selectorLabel||'Đề thi';paper.lang=config.lang||'vi';
  select.replaceChildren(...exams.map(e=>new Option(e.title,e.id)));
  select.addEventListener('change',()=>{saveScroll();render(exams.find(e=>e.id===select.value))});
  $('examForm').addEventListener('submit',event=>{
   event.preventDefault();
-  if(config.reviewAnswers&&state().submitted)return;
+  if(state().submitted)return;
   if(answeredCount()<active.count){
    state().submitted=false;persist();
    showDialog({title:'Chưa hoàn tất',message:'Bạn cần trả lời hết các câu hỏi trước khi hoàn tất.',primary:'Tiếp tục làm bài'});return;
   }
-  if(config.reviewAnswers){
-   showDialog({title:'Hoàn tất bài làm',message:'Bạn có muốn nộp bài để xem kết quả không?',primary:'Hoàn tất',secondary:'Hủy',action:submitExam});
-  }else submitExam();
+  showDialog({title:'Hoàn tất bài làm',message:'Bạn có muốn nộp bài để xem kết quả không?',primary:'Hoàn tất',secondary:'Hủy',action:submitExam});
  });
  function submitExam(){
   const grade=gradeAnswers();if(!grade){showDialog({title:'Chưa thể chấm bài',message:'Đề này chưa có dữ liệu đáp án.'});return;}
@@ -312,13 +284,10 @@ window.FullPageTest=Object.freeze({mount(config){
   delete store.tests[active.id];render(active);window.scrollTo({top:0,behavior:'smooth'});
  }
  function resetExam(){
-  if(config.reviewAnswers){
-   showDialog({title:'Làm lại đề',message:'Câu trả lời của đề này sẽ được xóa.',primary:'Làm lại',secondary:'Hủy',action:clearExam});
-  }else if(confirm('Bạn có muốn làm lại đề này không?'))clearExam();
+  showDialog({title:'Làm lại đề',message:'Câu trả lời của đề này sẽ được xóa.',primary:'Làm lại',secondary:'Hủy',action:clearExam});
  }
- $('reset')?.addEventListener('click',resetExam);
  submitButton.addEventListener('click',event=>{
-  if(!config.reviewAnswers||!state().submitted)return;
+  if(!state().submitted)return;
   event.preventDefault();
   resetExam();
  });

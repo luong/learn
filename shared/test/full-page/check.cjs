@@ -18,7 +18,7 @@ for(const exam of config.exams){
   else assert(Object.hasOwn(q.options,answer));
  });
 }
-for(const html of [path.join(here,'example.html'),path.join(here,'../../../en/index.html')]){
+for(const html of [path.join(here,'example.html'),path.join(here,'../../../en/thpt/index.html')]){
  const text=fs.readFileSync(html,'utf8');
  for(const match of text.matchAll(/(?:src|href)="([^"#]+)"/g))assert(fs.existsSync(path.resolve(path.dirname(html),match[1])),`${html}: missing ${match[1]}`);
 }

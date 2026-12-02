@@ -1,7 +1,7 @@
 /* No dependencies: run from any directory with Node. */
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../..');
-for(const file of ['math/index.html','math/mt11/index.html','python/test.html','it/index.html','en/test1.html','en/test2.html','shared/test/example.html']){
+for(const file of ['math/index.html','math/mt11/index.html','python/test.html','it/index.html','en/thpt/test1.html','en/thpt/test2.html','shared/test/example.html']){
  const source=fs.readFileSync(path.join(root,file),'utf8');
  for(const tag of source.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="([^"]+)"[^>]*>/g)){
   if(/^(?:https?:|#)/.test(tag[1]))continue;assert(fs.existsSync(path.resolve(root,path.dirname(file),tag[1].split('?')[0])),`${file}: missing ${tag[1]}`);

@@ -5,6 +5,14 @@ window.ENGLISH_EXAMS = [
       {
         "type": "text",
         "lines": [
+          {
+            "html": "<span class=\"exam-masthead\"><span><strong>BỘ GIÁO DỤC VÀ ĐÀO TẠO</strong><br>ĐỀ THI CHÍNH THỨC</span><span><strong>KỲ THI TỐT NGHIỆP TRUNG HỌC PHỔ THÔNG NĂM 2026</strong><br><strong>Môn thi: TIẾNG ANH</strong><br><em>Thời gian làm bài: 50 phút, không kể thời gian phát đề</em></span></span>"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "lines": [
           "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 1 to 8.",
           "For most undergraduates today, opening a laptop at the start of a lecture has become as automatic as sitting down. The device is no longer a tool consciously chosen; it is simply there, blinking softly, ready to absorb every word that the instructor utters. Yet researchers who study students' attention argue that this convenience comes at a price most learners are unaware that they are paying.",
           "A recent multi-campus study tracked the in-class behaviour of nearly two thousand undergraduates across humanities and science courses. Even when students claimed to be \"fully focused,\" eye-tracking data showed that they shifted between unrelated tabs an average of fourteen times per fifty-minute session. The students themselves were astounded when they were shown the results. Many had believed that they were absorbing every point made in class.",
@@ -661,6 +669,14 @@ window.ENGLISH_EXAMS = [
   {
     "id": "2026-de-thi-thu-bac-ninh-tieng-anh",
     "blocks": [
+      {
+        "type": "text",
+        "lines": [
+          {
+            "html": "<span class=\"exam-masthead\"><span><strong>SỞ GIÁO DỤC VÀ ĐÀO TẠO BẮC NINH</strong><br>ĐỀ THI THỬ</span><span><strong>KỲ THI TỐT NGHIỆP THPT NĂM 2026</strong><br><strong>MÔN: TIẾNG ANH</strong><br><em>Thời gian làm bài: 50 phút, không kể thời gian phát đề</em></span></span>"
+          }
+        ]
+      },
       {
         "type": "text",
         "lines": [
@@ -1336,6 +1352,14 @@ window.ENGLISH_EXAMS = [
       {
         "type": "text",
         "lines": [
+          {
+            "html": "<span class=\"exam-masthead\"><span><strong>SỞ GDĐT CAO BẰNG</strong><br>ĐỀ CHÍNH THỨC</span><span><strong>KỲ THI THỬ TỐT NGHIỆP TRUNG HỌC PHỔ THÔNG NĂM 2026</strong><br><strong>MÔN: TIẾNG ANH</strong><br><em>Thời gian làm bài: 50 phút, không kể thời gian phát đề</em></span></span>"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "lines": [
           "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 5.",
           "THE FUTURE OF URBAN LIVING",
           "Urbanization, with cities becoming hubs of innovation, culture, and economic activity, (1) ____. As cities grow, they face challenges such as overcrowding, pollution, and resource scarcity. However, technological advancements and sustainable design principles offer promising solutions for the future of urban living.",
@@ -2003,6 +2027,14 @@ window.ENGLISH_EXAMS = [
       {
         "type": "text",
         "lines": [
+          {
+            "html": "<span class=\"exam-masthead\"><span><strong>SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH ĐIỆN BIÊN</strong><br>ĐỀ CHÍNH THỨC</span><span><strong>KỲ THI THỬ TỐT NGHIỆP THPT NĂM HỌC 2025–2026</strong><br><strong>Môn thi: TIẾNG ANH</strong><br><em>Thời gian làm bài: 50 phút, không kể thời gian giao đề</em></span></span>"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "lines": [
           "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 1 to 8.",
           "Microplastics are now widely detected within the human body, yet their biological effects remain only partially understood. Some particles appear to become trapped in the mucus lining the airways and may be cleared before penetrating underlying tissues. Others, however, are capable of travelling further into the body, Evidence from tissue-based studies suggests that the lungs may serve as a major site of accumulation, highlighting inhalation as a significant route of exposure.",
           "Particle size is likely to play a decisive role in determining biological impact. Microplastics measuring less than 20 micrometres have been associated with inflammatory responses, while those under five micrometres may cross cellular boundaries and accumulate in multiple organs. Because such particles are not effectively filtered by the nasal passages, they can reach deep lung regions and become lodged there. Experimental findings in animals indicate that inhaled microplastics can disperse rapidly throughout the body and trigger inflammation across several organ systems.",
@@ -2659,6 +2691,14 @@ window.ENGLISH_EXAMS = [
       {
         "type": "text",
         "lines": [
+          {
+            "html": "<span class=\"exam-masthead\"><span><strong>SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH ĐỒNG THÁP</strong><br>ĐỀ THI CHÍNH THỨC</span><span><strong>KỲ THI THỬ TỐT NGHIỆP THPT NĂM 2026</strong><br><strong>Môn thi: TIẾNG ANH</strong><br><em>Thời gian làm bài: 50 phút, không kể thời gian phát đề</em></span></span>"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "lines": [
           "Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 6.",
           "High School Innovation Fair 2026 - Celebrating Student Creativity Taking place on May 20th at the Main Hall, the Annual Innovation Fair will showcase over 200 unique items (1) ____ are crafted entirely by our talented students. Visitors will explore diverse booths, witnessing handmade crafts, robotics, and upcycled fashion. The event will also feature live coding demonstrations (2) ____ by the IT club, offering a deeper understanding of practical tech skills. This fair is a golden opportunity for parents, teachers, and peers to discover hidden talents and (3) ____ our creative youth. A large (4) ____ of student inventors will be there to share their inspiring journeys. Don't miss this incredible chance to show your (5) ____ and boost our students' (6) ____ For more information, visit our school website at https://hsinmovation.edu.vn"
         ]
@@ -3310,6 +3350,14 @@ window.ENGLISH_EXAMS = [
   {
     "id": "2026-de-thi-thu-ha-tinh-tieng-anh",
     "blocks": [
+      {
+        "type": "text",
+        "lines": [
+          {
+            "html": "<span class=\"exam-masthead\"><span><strong>SỞ GD&amp;ĐT HÀ TĨNH</strong><br>ĐỀ CHÍNH THỨC</span><span><strong>KỲ THI THỬ TỐT NGHIỆP THPT NĂM 2026</strong><br><strong>MÔN: TIẾNG ANH</strong><br><em>Thời gian làm bài: 50 phút, không kể thời gian phát đề</em></span></span>"
+          }
+        ]
+      },
       {
         "type": "text",
         "lines": [
@@ -3977,6 +4025,14 @@ window.ENGLISH_EXAMS = [
       {
         "type": "text",
         "lines": [
+          {
+            "html": "<span class=\"exam-masthead\"><span><strong>UBND THÀNH PHỐ HUẾ<br>SỞ GIÁO DỤC VÀ ĐÀO TẠO</strong><br>ĐỀ CHÍNH THỨC</span><span><strong>KỲ THI THỬ TỐT NGHIỆP THPT NĂM HỌC 2025–2026</strong><br><strong>MÔN: TIẾNG ANH</strong><br><em>Thời gian làm bài: 50 phút, không kể thời gian phát đề</em></span></span>"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "lines": [
           "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 5.",
           "Yoga has become one of the world’s most widely practiced forms of physical training, largely because it offers a gentle yet powerful way of improving health. For many beginners, however, the biggest challenge is not the poses themselves but (1) ____. While yoga is often perceived as a slow, relaxing activity, consistent practice requires discipline, patience, and a willingness to stay present, which can be demanding for those accustomed to fast-paced workouts.",
           "Some practitioners are driven by a desire for calmness, and thus approach yoga as a form of meditative escape, (2) ____. Others view it primarily as a strength-based discipline, expecting noticeable physical transformation within weeks. In reality, the benefits of yoga depend heavily on intention, consistency, and the environment in which it is practiced.",
@@ -4635,6 +4691,14 @@ window.ENGLISH_EXAMS = [
   {
     "id": "2026-de-thi-thu-lam-dong-tieng-anh",
     "blocks": [
+      {
+        "type": "text",
+        "lines": [
+          {
+            "html": "<span class=\"exam-masthead\"><span><strong>SỞ GIÁO DỤC VÀ ĐÀO TẠO LÂM ĐỒNG</strong><br>ĐỀ THI CHÍNH THỨC</span><span><strong>KỲ THI THỬ TỐT NGHIỆP TRUNG HỌC PHỔ THÔNG NĂM 2026</strong><br><strong>Môn thi: TIẾNG ANH</strong><br><em>Thời gian làm bài: 50 phút, không kể thời gian phát đề</em></span></span>"
+          }
+        ]
+      },
       {
         "type": "text",
         "lines": [
@@ -5305,6 +5369,14 @@ window.ENGLISH_EXAMS = [
       {
         "type": "text",
         "lines": [
+          {
+            "html": "<span class=\"exam-masthead\"><span><strong>SỞ GIÁO DỤC VÀ ĐÀO TẠO NGHỆ AN</strong><br>ĐỀ CHÍNH THỨC</span><span><strong>KỲ KHẢO SÁT CHẤT LƯỢNG KẾT HỢP THI THỬ LỚP 12, NĂM HỌC 2025–2026 (ĐỢT 1)</strong><br><strong>Môn thi: TIẾNG ANH</strong><br><em>Thời gian làm bài: 50 phút, không kể thời gian phát đề</em></span></span>"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "lines": [
           "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from I to 5.",
           "Urban development in Vinh city has increasingly aimed to modernize infrastructure and enhance residents' quality of life. During the 2021-2025 period, the city allocated significant budgets for smart urban projects, (1) ____ From 2021 to early 2025, it also upgraded numerous major intersections and expanded pedestrian zones. These enhancements have facilitated smoother commutes and fostered more vibrant public spaces. More efficient public transport can ease traffic congestion, lower commuting expenses, and make commercial and administrative hubs highly accessible, (2) ____ Yet, physical upgrades alone cannot guarantee a truly inclusive urban environment. Local administrators also need to ensure digital accessibility, strengthen community engagement, and support vulnerable demographics. Recent initiatives have therefore prioritized e-government applications, online public services, and digital literacy, (3) ____ In this context, technological integration is not merely an administrative upgrade. It can streamline administrative procedures and broaden civic participation, but some residents remain hesitant about relying entirely on digital portals for essential services. (4) ____ There is evidence that this reluctance may stem partly from a lack of digital fluency and partly from anxieties regarding data privacy and security. Even so, smart city applications are likely to remain indispensable, (5) ____ This is especially true in wards striving to improve public administration efficiency through modern technological solutions.",
           "(Adapted from reports on Vinh smart city development (baonghean.vn & vietnamnews.vn, 2024-2025)"
@@ -5968,6 +6040,14 @@ window.ENGLISH_EXAMS = [
       {
         "type": "text",
         "lines": [
+          {
+            "html": "<span class=\"exam-masthead\"><span>Mã đề: 1108</span><span><strong>KỲ THI KHẢO SÁT CHẤT LƯỢNG HỌC SINH LỚP 12 THPT (ĐỢT 1) NĂM HỌC 2025–2026</strong><br><strong>MÔN: TIẾNG ANH</strong><br><em>Thời gian làm bài: 50 phút, không kể thời gian phát đề</em></span></span>"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "lines": [
           "Read the following piece of news and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 6.",
           "VINFAST: VIETNAMESE AUTOMAKER'S GLOBAL AMBITION",
           "In the competitive automotive industry, VinFast (1) ____ significant financial resources to develop its electric vehicle technology. The company intended to establish (2) ____ opportunities and become a leading manufacturer in global markets.",
@@ -6624,6 +6704,14 @@ window.ENGLISH_EXAMS = [
   {
     "id": "2026-de-thi-thu-thanh-hoa-tieng-anh",
     "blocks": [
+      {
+        "type": "text",
+        "lines": [
+          {
+            "html": "<span class=\"exam-masthead\"><span><strong>SỞ GIÁO DỤC VÀ ĐÀO TẠO THANH HÓA</strong><br>ĐỀ CHÍNH THỨC</span><span><strong>KHẢO SÁT CHẤT LƯỢNG HỌC SINH LỚP 12 (LẦN 1) NĂM HỌC 2025–2026</strong><br><strong>MÔN KHẢO SÁT: TIẾNG ANH</strong><br><em>Thời gian làm bài: 50 phút, không kể thời gian phát đề</em></span></span>"
+          }
+        ]
+      },
       {
         "type": "text",
         "lines": [
@@ -7293,6 +7381,14 @@ window.ENGLISH_EXAMS = [
       {
         "type": "text",
         "lines": [
+          {
+            "html": "<span class=\"exam-masthead\"><span><strong>BỘ GIÁO DỤC VÀ ĐÀO TẠO</strong><br>ĐỀ THI CHÍNH THỨC</span><span><strong>KỲ THI TỐT NGHIỆP TRUNG HỌC PHỔ THÔNG NĂM 2026 – LẦN 2</strong><br><strong>Môn thi: TIẾNG ANH</strong><br><em>Thời gian làm bài: 50 phút, không kể thời gian phát đề</em></span></span>"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "lines": [
           "Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a cohesive and coherent exchange or text in each of the following questions from 1 to 5."
         ]
       },
@@ -7948,6 +8044,14 @@ window.ENGLISH_EXAMS = [
   {
     "id": "2026-de-thi-thu-vinh-long-tieng-anh",
     "blocks": [
+      {
+        "type": "text",
+        "lines": [
+          {
+            "html": "<span class=\"exam-masthead\"><span><strong>SỞ GIÁO DỤC VÀ ĐÀO TẠO VĨNH LONG</strong><br>ĐỀ THI CHÍNH THỨC</span><span><strong>KỲ THI THỬ TỐT NGHIỆP THPT NĂM 2026</strong><br><strong>MÔN: TIẾNG ANH</strong><br><em>Thời gian làm bài: 50 phút, không kể thời gian phát đề</em></span></span>"
+          }
+        ]
+      },
       {
         "type": "text",
         "lines": [
@@ -8610,6 +8714,14 @@ window.ENGLISH_EXAMS = [
       {
         "type": "text",
         "lines": [
+          {
+            "html": "<span class=\"exam-masthead\"><span><strong>BỘ GIÁO DỤC VÀ ĐÀO TẠO</strong><br>ĐỀ THI CHÍNH THỨC</span><span><strong>KỲ THI TỐT NGHIỆP TRUNG HỌC PHỔ THÔNG NĂM 2025</strong><br><strong>Môn thi: TIẾNG ANH</strong><br><em>Thời gian làm bài: 50 phút, không kể thời gian phát đề</em></span></span>"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "lines": [
           "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 1 to 10.",
           "We are living through a boom in greenwashing - the strategic use of comforting environmental claims to disguise business-as-usual pollution. Picture a chief executive whose company emits millions of tonnes of CO2. Genuine decarbonisation would require bruising boardroom discussions, huge capital outlays, and a complete redesign of the firm's model. Far easier is to hire a creative agency to plaster products with labels such as \"carbon-neutral\" or \"net-zero,\" calming critics, investors, and even eco-conscious children while emissions continue unsolved. This tactic meets consumers at every turn. Airline websites promise guilt-free flights, petrol pumps boast zero-impact fuel, and even supermarket bacon is marketed as net-zero. (I] Advertising trickery is ancient, yet today's greenwashing - the practice of deliberately covering ongoing pollution in eco-friendly language - has flourished only recently. The expression surfaced in the 1980s amid oil spills and growing climate science, but the real explosion has come as public anxiety over global heating and biodiversity loss has intensified. Faced with mounting scrutiny, many boards prefer glossy PR to structural reform. Such corporate sleight of hand has become so pervasive that regulators in Europe and the United States are scrambling to tighten rules on environmental claims, yet enforcement still lags behind marketing creativity. lI] The fossil-fuel sector exemplifies the issue. After decades covertly sowing doubt about climate science, oil and gas giants have grasped that direct denial is reputationally toxic. They have therefore swapped their denial tactics for a \"green\" paint-sprayer, trumpeting token investments in renewables while expanding drilling. Why does this matter? Greenwashing and climate denial share a core objective: to postpone the emission cuts urgently required to avert climate breakdown. [lIl] Whereas denial invites opposition, greenwashing lulls the public into believing problems are already solved. Under this collective illusion, pressure on high-emitting firms evaporates and the radical decisions needed to transform energy, transport, and food systems are delayed indefinitely. [IV] Greenwashing thus acts as a soothing lullaby, leading society toward ecological ruin with a tune of comforting half-truths. Exposing this deception is essential if clichés are to be replaced by real, measurable emission cuts.",
           "(Adapted from https://www.greenpeace.org.uk)"
@@ -9263,6 +9375,14 @@ window.ENGLISH_EXAMS = [
   {
     "id": "2025-de-tham-khao-tieng-anh",
     "blocks": [
+      {
+        "type": "text",
+        "lines": [
+          {
+            "html": "<span class=\"exam-masthead\"><span><strong>BỘ GIÁO DỤC VÀ ĐÀO TẠO</strong><br>ĐỀ THAM KHẢO</span><span><strong>KỲ THI TỐT NGHIỆP THPT TỪ NĂM 2025</strong><br><strong>MÔN: TIẾNG ANH</strong><br><em>Thời gian làm bài: 50 phút, không kể thời gian phát đề</em></span></span>"
+          }
+        ]
+      },
       {
         "type": "text",
         "lines": [
@@ -9925,6 +10045,14 @@ window.ENGLISH_EXAMS = [
   {
     "id": "2024-de-chinh-thuc-tieng-anh",
     "blocks": [
+      {
+        "type": "text",
+        "lines": [
+          {
+            "html": "<span class=\"exam-masthead\"><span><strong>BỘ GIÁO DỤC VÀ ĐÀO TẠO</strong><br>ĐỀ THI CHÍNH THỨC</span><span><strong>KỲ THI TỐT NGHIỆP TRUNG HỌC PHỔ THÔNG NĂM 2024</strong><br><strong>Bài thi: TIẾNG ANH</strong><br><em>Thời gian làm bài: 60 phút, không kể thời gian phát đề</em></span></span>"
+          }
+        ]
+      },
       {
         "type": "text",
         "lines": [
