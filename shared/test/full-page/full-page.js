@@ -161,7 +161,7 @@ window.FullPageTest=Object.freeze({mount(config){
   }
   const allComplete=exam.blocks.filter(b=>b.type==='question').every(q=>complete(q,answers[q.number]?.value));
   const retryQuestions=Array.isArray(old.retryQuestions)?old.retryQuestions.filter(number=>Number.isInteger(number)&&number>=1&&number<=exam.count):[];
-  store.tests[exam.id]={answers,scroll:old.scroll||0,submitted:!!old.submitted&&allComplete,graded:retryQuestions.length?false:!!old.graded||(!!old.submitted&&allComplete),retryQuestions,reviewed:!!old.reviewed&&!!old.submitted&&allComplete};
+  store.tests[exam.id]={answers,scroll:old.scroll||0,submitted:!!old.submitted&&allComplete,graded:retryQuestions.length?false:!!old.graded||(!!old.submitted&&allComplete),retryQuestions,autoFilled:!!old.autoFilled&&Object.keys(answers).length>0,reviewed:!!old.reviewed&&!!old.submitted&&allComplete};
   select.value=exam.id;select.title=exam.title;document.title=`${config.title||'Bài kiểm tra'} · ${exam.title}`;paper.replaceChildren();navigation.replaceChildren();
   for(const block of exam.blocks){
    if(block.type==='text'){
@@ -247,8 +247,17 @@ window.FullPageTest=Object.freeze({mount(config){
  function showResult(grade){
   showDialog({title:'Kết quả bài làm',stats:{correct:grade.correct.length,wrong:grade.wrong.length},singleAction:true,primary:'Xem đáp án',action:showAnswerReview});
  }
- function fillCorrectAnswers(){
+ function toggleCorrectAnswers(){
   if(state().submitted)return;
+  if(state().autoFilled){
+   Object.assign(state(),{answers:{},autoFilled:false,graded:false,retryQuestions:[]});
+   for(const input of paper.querySelectorAll('input')){
+    if(input.type==='radio')input.checked=false;
+    else input.value='';
+   }
+   update();persist();
+   return;
+  }
   const key=answerKey(),answers=key?.answers;
   if(!key){showDialog({title:'Chưa có đáp án',message:'Đề này chưa có dữ liệu đáp án.'});return;}
   for(const question of active.blocks.filter(block=>block.type==='question')){
@@ -258,12 +267,13 @@ window.FullPageTest=Object.freeze({mount(config){
     for(const input of $(`question-${question.number}`).querySelectorAll('input')){const i=Number(input.dataset.index);if(input.type==='radio')input.checked=(input.value==='true')===value[i];else input.value=value[i];}
    }else{const input=paper.querySelector(`input[name="q-${question.number}"][value="${answer}"]`);input.checked=true;recordAnswer(question,answer);}
   }
+  state().autoFilled=true;
   update();persist();
  }
  const label=header.querySelector('label[for=exam]');
  label.classList.add('exam-reveal-label');
  label.addEventListener('click',event=>event.preventDefault());
- label.addEventListener('dblclick',fillCorrectAnswers);
+ label.addEventListener('dblclick',toggleCorrectAnswers);
  $('exam').setAttribute('aria-label',config.selectorLabel||'Đề thi');root.querySelector('label[for=exam]').textContent=config.selectorLabel||'Đề thi';paper.lang=config.lang||'vi';
  select.replaceChildren(...exams.map(e=>new Option(e.title,e.id)));
  select.addEventListener('change',()=>{saveScroll();render(exams.find(e=>e.id===select.value))});

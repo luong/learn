@@ -1,0 +1,4 @@
+.paper img{display:block;max-width:100%;height:auto;margin:10px auto}
+.paper .answer-prompt > p:first-child,.paper .stem-line > p:first-child{margin-top:0}
+.paper .answer-prompt > p:last-child,.paper .stem-line > p:last-child{margin-bottom:0}
+.paper .hint{color:var(--muted);font-weight:650}

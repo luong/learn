@@ -9,8 +9,7 @@
  try{const selected=localStorage.getItem(examKey)??String(legacy.last??0);if(exams[Number(selected)])examSelect.value=selected;}catch{}
  examSelect.disabled=false;
  function restoreView(){
-  if(location.hash==='#thpt'){grade.value='thpt';return;}
-  try{const saved=JSON.parse(localStorage.getItem(viewKey));if(!saved||!['10','11','12','thpt'].includes(saved.grade))return;grade.value=saved.grade;if(!location.hash&&saved.mode==='quiz')history.replaceState(null,'','#lam-bai');}catch{}
+  try{const saved=JSON.parse(localStorage.getItem(viewKey));if(!saved||!['10','11','12'].includes(saved.grade))return;grade.value=saved.grade;if(!location.hash&&saved.mode==='quiz')history.replaceState(null,'','#lam-bai');}catch{}
  }
  function saveView(testing){try{localStorage.setItem(viewKey,JSON.stringify({grade:grade.value,mode:testing?'quiz':'theory'}));localStorage.setItem(examKey,examSelect.value);}catch{}}
  let questions=new Map(),positions=new Map(),signature='',activeGrade='',activeExam='0',state=null,timer=null,pauseAuto=false;
