@@ -114,7 +114,7 @@
  advance:()=>{el('quizForm').dispatchEvent(new Event('submit',{cancelable:true}));next();},
  previous:()=>{if(el('quiz').hidden||!state||state.pos<=0)return;stop();save();const a=state.answers?.[state.order[state.pos-1]];state.pos--;state.choice=clone(a?.choice??null);state.options=[...(a?.options||[])];state.locked=a?.locked||false;pauseAuto=state.locked;render();}
  });
- function view(){stop();const testing=location.hash==='#lam-bai';el('itHeader').dataset.grade=grade.value;for(const value of ['10','11','12','thpt'])el(`grade-${value}`).hidden=value!==grade.value||testing;
+ function view(){stop();const available=hasQuiz(),testing=available&&location.hash==='#lam-bai';theoryTab.closest('.view-switch').hidden=!available;el('itHeader').dataset.grade=grade.value;for(const value of ['10','11','12','thpt'])el(`grade-${value}`).hidden=value!==grade.value||testing;
   document.body.classList.toggle('quiz-mode',testing);el('quiz').hidden=!testing||!hasQuiz();el('thptExamPicker').hidden=grade.value!=='thpt';el('thptExamPicker').style.visibility=testing?'visible':'hidden';el('practiceEmpty').hidden=!testing||hasQuiz();
   theoryTab.setAttribute('aria-pressed',String(!testing));practiceTab.setAttribute('aria-pressed',String(testing));el('quiz').setAttribute('aria-label',grade.value==='thpt'?'Làm đề thi Tin học THPT':`Kiểm tra Tin học ${grade.value}`);
   document.title=grade.value==='thpt'?'THPT · Đề thi Tin học':`Tin học ${grade.value} · ${testing?'Làm bài':'Tóm tắt kiến thức'}`;saveView(testing);if(testing&&hasQuiz())render();
