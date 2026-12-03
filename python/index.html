@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Học Python cơ bản qua 13 chương, ví dụ và 38 bài tập thực hành."><title>Python cơ bản · Sổ tay học lập trình</title><link rel="stylesheet" href="book.css"></head>
 <body><div id="progress" aria-hidden="true"></div><header class="topbar"><a class="brand" href="#">Sổ tay Python</a><div class="tools"><a href="test.html">Quiz</a><span aria-hidden="true">|</span><a href="https://luong.github.io/code/python/" target="_blank" rel="noopener noreferrer">Python Terminal</a><button id="menu" aria-expanded="false" aria-controls="sidebar">Mục lục</button></div></header>
-<aside id="sidebar"><input id="search" type="search" aria-label="Tìm nội dung" placeholder="Tìm nội dung..." autocomplete="off"><p id="search-status" role="status"></p><nav aria-label="Mục lục"><a href="#chuong-1" data-chapter="1"><span>01</span>Làm quen Python</a><a href="#chuong-2" data-chapter="2"><span>02</span>Input output – nhập và xuất</a><a href="#chuong-3" data-chapter="3"><span>03</span>Kiểu dữ liệu và toán tử</a><a href="#chuong-4" data-chapter="4"><span>04</span>If – rẽ nhánh</a><a href="#chuong-5" data-chapter="5"><span>05</span>Vòng lặp for</a><a href="#chuong-6" data-chapter="6"><span>06</span>Vòng lặp while</a><a href="#chuong-7" data-chapter="7"><span>07</span>String – chuỗi</a><a href="#chuong-8" data-chapter="8"><span>08</span>List – danh sách</a><a href="#chuong-9" data-chapter="9"><span>09</span>Đọc và ghi file</a><a href="#chuong-10" data-chapter="10"><span>10</span>Hàm</a><a href="#chuong-11" data-chapter="11" aria-expanded="false" aria-controls="submenu-11"><span>11</span>Các chủ đề khác</a><div id="submenu-11" class="submenu" hidden><a href="#chuong-11-tuple">Tuple</a><a href="#chuong-11-set">Set</a><a href="#chuong-11-dictionary">Dictionary</a><a href="#chuong-11-math">Gói Math</a><a href="#chuong-11-ham-khac">Một số hàm thông dụng khác</a></div><a href="#chuong-12" data-chapter="12"><span>12</span>Bài tập tham khảo</a><a href="#chuong-13" data-chapter="13" aria-expanded="false" aria-controls="submenu-13"><span>13</span>Thuật toán cơ bản</a><div id="submenu-13" class="submenu" hidden><a href="#chuong-13-do-phuc-tap">Độ phức tạp</a><a href="#chuong-13-toan-hoc">Toán học</a><a href="#chuong-13-tim-kiem">Tìm kiếm</a><a href="#chuong-13-sap-xep">Sắp xếp</a><a href="#chuong-13-de-quy">Đệ quy</a></div></nav></aside>
+<aside id="sidebar"><input id="search" type="search" aria-label="Tìm nội dung" placeholder="Tìm nội dung..." autocomplete="off"><p id="search-status" role="status"></p><nav aria-label="Mục lục"><a href="#chuong-1" data-chapter="1"><span>01</span>Làm quen Python</a><a href="#chuong-2" data-chapter="2"><span>02</span>Input output – nhập và xuất</a><a href="#chuong-3" data-chapter="3"><span>03</span>Kiểu dữ liệu và toán tử</a><a href="#chuong-4" data-chapter="4"><span>04</span>If – rẽ nhánh</a><a href="#chuong-5" data-chapter="5"><span>05</span>Vòng lặp for</a><a href="#chuong-6" data-chapter="6"><span>06</span>Vòng lặp while</a><a href="#chuong-7" data-chapter="7"><span>07</span>String – chuỗi</a><a href="#chuong-8" data-chapter="8"><span>08</span>List – danh sách</a><a href="#chuong-9" data-chapter="9"><span>09</span>Đọc và ghi file</a><a href="#chuong-10" data-chapter="10"><span>10</span>Hàm</a><a href="#chuong-11" data-chapter="11" aria-expanded="false" aria-controls="submenu-11"><span>11</span>Các chủ đề khác</a><div id="submenu-11" class="submenu" hidden><a href="#chuong-11-tuple">Tuple</a><a href="#chuong-11-set">Set</a><a href="#chuong-11-dictionary">Dictionary</a><a href="#chuong-11-math">Gói Math</a><a href="#chuong-11-ham-khac">Một số hàm thông dụng khác</a></div><a href="#chuong-12" data-chapter="12"><span>12</span>Bài tập tham khảo</a><a href="#chuong-13" data-chapter="13" aria-expanded="false" aria-controls="submenu-13"><span>13</span>Thuật toán cơ bản</a><div id="submenu-13" class="submenu" hidden><a href="#chuong-13-do-phuc-tap">Độ phức tạp</a><a href="#chuong-13-toan-hoc">Toán học</a><a href="#chuong-13-tim-kiem">Tìm kiếm</a><a href="#chuong-13-sap-xep">Sắp xếp</a><a href="#chuong-13-de-quy">Đệ quy</a><a href="#chuong-13-quy-hoach-dong">Quy hoạch động</a></div></nav></aside>
 <main id="main"><div id="chapters"><section id="chuong-1" class="chapter"><h2 class="chapter-heading">Làm quen Python</h2><div class="code-wrap"><button class="copy" type="button">Sao chép</button><pre><code>name = &quot;Kim&quot;
 age = 13
 print(name)
@@ -98,7 +98,11 @@ file.close()</code></pre></div><p>File result.txt nhận được một dòng:</
     print(&quot;Xin chào&quot;)
 say_hello()</code></pre></div><p>Dòng say_hello() gọi hàm, nên màn hình in ra Xin chào.</p><h3>Hàm có tham số</h3><p>Tham số giúp đưa dữ liệu vào hàm:</p><div class="code-wrap"><button class="copy" type="button">Sao chép</button><pre><code>def greet(name):
     print(&quot;Xin chào&quot;, name)
-greet(&quot;An&quot;)</code></pre></div><p>Ở đây, name là tham số; &quot;An&quot; là giá trị truyền vào khi gọi hàm.</p><h3>Hàm trả về kết quả</h3><p>Dùng return để gửi kết quả từ hàm về chỗ gọi hàm:</p><div class="code-wrap"><button class="copy" type="button">Sao chép</button><pre><code>def add(a, b):
+greet(&quot;An&quot;)</code></pre></div><p>Ở đây, name là tham số; &quot;An&quot; là giá trị truyền vào khi gọi hàm.</p><h3>Tham số có giá trị mặc định</h3><p>Gán giá trị cho tham số ngay khi định nghĩa hàm. Khi gọi hàm, nếu không truyền giá trị cho tham số đó thì hàm dùng giá trị mặc định.</p><div class="code-wrap"><button class="copy" type="button">Sao chép</button><pre><code>def greet(name = &quot;bạn&quot;):
+    print(&quot;Xin chào&quot;, name)
+
+greet()      # Xin chào bạn
+greet(&quot;An&quot;)  # Xin chào An</code></pre></div><h3>Hàm trả về kết quả</h3><p>Dùng return để gửi kết quả từ hàm về chỗ gọi hàm:</p><div class="code-wrap"><button class="copy" type="button">Sao chép</button><pre><code>def add(a, b):
     return a + b
 result = add(3, 4)
 print(result)</code></pre></div><p>Kết quả là 7. Khác với print(), return trả kết quả để chương trình có thể lưu vào biến hoặc dùng tiếp trong phép tính.</p></section><section id="chuong-11" class="chapter" hidden><h2 class="chapter-heading">Các chủ đề khác</h2><div class="subsection"><h3 id="chuong-11-tuple">Tuple</h3><p>Tuple lưu nhiều giá trị, viết trong ngoặc tròn. Có thể lấy phần tử theo index như list, nhưng không thể thay đổi phần tử sau khi tạo.</p><div class="code-wrap"><button class="copy" type="button">Sao chép</button><pre><code>point = (3, 5)
@@ -115,7 +119,342 @@ for index, fruit in enumerate(fruits):
     print(index, fruit)</code></pre></div><p>Dùng zip() để ghép hai list:</p><div class="code-wrap"><button class="copy" type="button">Sao chép</button><pre><code>names = [&quot;An&quot;, &quot;Binh&quot;]
 scores = [8, 7]
 for name, score in zip(names, scores):
-    print(name, score)</code></pre></div></div></section><section id="chuong-12" class="chapter" hidden><h2 class="chapter-heading">Bài tập tham khảo</h2><h4>Bài 1: Có n chiếc bánh và k học sinh. Chia đều bánh. In số bánh mỗi học sinh nhận và số bánh còn dư.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>17 5</td><td>3 2</td><td>Mỗi học sinh nhận 3 chiếc bánh, còn dư 2 chiếc.</td></tr><tr><td>20 4</td><td>5 0</td><td>Mỗi học sinh nhận 5 chiếc bánh và không còn dư.</td></tr></table></div><h4>Bài 2: Có n viên kẹo chia cho 2 người. Người thứ nhất nhiều hơn người thứ hai đúng k viên. Tổng số kẹo phải chia hết cho 3. In số kẹo của hai người. Nếu không thể chia thì in -1. Hai số n và k thỏa mãn 0 ≤ k &lt; n ≤ 10⁹.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>12 2</td><td>7 5</td><td>Hai người nhận 7 và 5 viên. Hiệu bằng 2 và tổng 12 chia<br>hết cho 3.</td></tr><tr><td>10 4</td><td>-1</td><td>Tổng 10 không chia hết cho 3 nên không thỏa mãn.</td></tr></table></div><h4>Bài 3: Có n viên kẹo chia cho 3 người. Người 1 nhiều hơn người 2 đúng a viên, người 2 nhiều hơn người 3 đúng b viên và người 3 nhận đúng c viên. In số kẹo của mỗi người. Nếu tổng không bằng n thì in -1. Các số n, a, b, c nằm trong đoạn từ 0 đến 10⁹.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>18 3 3 3</td><td>9 6 3</td><td>Người 3 nhận 3 viên, người 2 nhận 6 viên và người 1 nhận<br>9 viên. Tổng bằng 18.</td></tr><tr><td>20 4 1 2</td><td>-1</td><td>Ba người lần lượt nhận 7, 3 và 2 viên. Tổng là 12, không<br>bằng 20.</td></tr></table></div><h4>Bài 4: Nhập số nguyên dương n. Tính tổng S = 1² + 2² + 3² + ... + n².</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>3</td><td>14</td><td>1² + 2² + 3² = 14.</td></tr><tr><td>5</td><td>55</td><td>1² + 2² + 3² + 4² + 5² = 55.</td></tr></table></div><h4>Bài 5: Cho hai số nguyên dương a và b. Tính tổng các số chẵn trong đoạn từ a đến b, bao gồm cả hai đầu mút.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>3 10</td><td>28</td><td>4 + 6 + 8 + 10 = 28.</td></tr><tr><td>1 5</td><td>6</td><td>2 + 4 = 6.</td></tr></table></div><h4>Bài 6: Cho hai số nguyên dương m và n. In hình chữ nhật gồm m hàng và n cột bằng dấu *.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>3 5</td><td>*****<br>*****<br>*****</td><td>Có 3 hàng, mỗi hàng gồm 5 dấu *.</td></tr><tr><td>2 3</td><td>***<br>***</td><td>Có 2 hàng, mỗi hàng gồm 3 dấu *.</td></tr></table></div><h4>Bài 7: Cho k số nguyên. Tìm số nhỏ nhất trong dãy.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>5<br>3 7 -2 9 1</td><td>-2</td><td>-2 là số nhỏ nhất trong dãy.</td></tr><tr><td>4<br>8 5 6 2</td><td>2</td><td>2 là số nhỏ nhất trong dãy.</td></tr></table></div><h4>Bài 8: Nhập số nguyên không âm n. Tính tổng các chữ số của n.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>2538</td><td>18</td><td>2 + 5 + 3 + 8 = 18.</td></tr><tr><td>9001</td><td>10</td><td>9 + 0 + 0 + 1 = 10.</td></tr></table></div><h4>Bài 9: Nhập số nguyên dương n. Đếm các chữ số chẵn 0, 2, 4, 6, 8 xuất hiện trong n.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>1024</td><td>3</td><td>Các chữ số chẵn là 0, 2 và 4.</td></tr><tr><td>13579</td><td>0</td><td>Số đã cho không có chữ số chẵn.</td></tr></table></div><h4>Bài 10: Nhập số nguyên dương n. In tam giác số gồm n dòng. Dòng thứ i in các số từ 1 đến i.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>4</td><td>1<br>1 2<br>1 2 3<br>1 2 3 4</td><td>Mỗi dòng sau có thêm một số ở cuối.</td></tr><tr><td>3</td><td>1<br>1 2<br>1 2 3</td><td>Tam giác có 3 dòng.</td></tr></table></div><h4>Bài 11: Nhập số nguyên dương n. In tam giác số ngược gồm n dòng.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>4</td><td>1 2 3 4<br>1 2 3<br>1 2<br>1</td><td>Mỗi dòng sau bớt số cuối cùng.</td></tr><tr><td>3</td><td>1 2 3<br>1 2<br>1</td><td>Tam giác ngược có 3 dòng.</td></tr></table></div><h4>Bài 12: Nhập số nguyên n. In YES nếu n là số nguyên tố, ngược lại in NO.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>29</td><td>YES</td><td>29 là số nguyên tố.</td></tr><tr><td>21</td><td>NO</td><td>21 chia hết cho 3 nên không phải số nguyên tố.</td></tr></table></div><h4>Bài 13: Nhập số nguyên dương n. In YES nếu n là số hoàn hảo, ngược lại in NO. Số hoàn hảo bằng tổng các ước dương thực sự của nó, không kể chính nó.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>6</td><td>YES</td><td>6 = 1 + 2 + 3 nên 6 là số hoàn hảo.</td></tr><tr><td>12</td><td>NO</td><td>Tổng các ước thực sự của 12 là 1 + 2 + 3 + 4 + 6 = 16.</td></tr></table></div><h4>Bài 14: Cho hai số nguyên dương a và b. Tìm bội chung nhỏ nhất của a và b.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>12 18</td><td>36</td><td>36 là bội chung nhỏ nhất của 12 và 18.</td></tr><tr><td>8 12</td><td>24</td><td>24 là bội chung nhỏ nhất của 8 và 12.</td></tr></table></div><h4>Bài 15: Cho hai số nguyên dương a và b. Đếm số nguyên tố trong đoạn từ a đến b, bao gồm cả hai đầu mút.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>2 10</td><td>4</td><td>Các số nguyên tố là 2, 3, 5 và 7.</td></tr><tr><td>11 20</td><td>4</td><td>Các số nguyên tố là 11, 13, 17 và 19.</td></tr></table></div><h4>Bài 16: Cho n số nguyên và K. Đếm số cặp chỉ số (i, j), i &lt; j, sao cho a[i] + a[j] = K.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>5 6<br>1 5 2 4 5</td><td>3</td><td>Có hai cặp 1 + 5 và một cặp 2 + 4.</td></tr><tr><td>4 10<br>5 5 5 5</td><td>6</td><td>Bốn số 5 tạo được 6 cặp chỉ số có tổng bằng 10.</td></tr></table></div><h4>Bài 17: Cho dãy n số nguyên. Tìm độ dài lớn nhất của một đoạn liên tiếp tăng nghiêm ngặt.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>7<br>1 2 4 3 5 6 2</td><td>3</td><td>Hai đoạn 1, 2, 4 và 3, 5, 6 đều có độ dài 3.</td></tr><tr><td>6<br>5 4 3 2 1 0</td><td>1</td><td>Dãy giảm nên mỗi đoạn tăng chỉ có một phần tử.</td></tr></table></div><h4>Bài 18: Với mỗi nhóm ký tự giống nhau đứng liền nhau, ghi ký tự đó rồi ghi số lần lặp.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>aaabbccccd</td><td>a3b2c4d1</td><td>a lặp 3 lần, b lặp 2 lần, c lặp 4 lần, d lặp 1 lần.</td></tr><tr><td>zzzzz</td><td>z5</td><td>Ký tự z xuất hiện liên tiếp 5 lần.</td></tr></table></div><h4>Bài 19: Cho n số nguyên. Tìm số xuất hiện nhiều nhất. Nếu hòa, chọn số nhỏ nhất.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>7<br>2 3 2 5 3 2 3</td><td>2 3</td><td>Số 2 và 3 cùng xuất hiện 3 lần. Chọn số nhỏ hơn là 2.</td></tr><tr><td>6<br>4 1 4 2 4 1</td><td>4 3</td><td>Số 4 xuất hiện nhiều nhất với 3 lần.</td></tr></table></div><h4>Bài 20: Cho n số nguyên là lợi nhuận từng ngày. Tìm tổng lớn nhất của một đoạn ngày liên tiếp không rỗng.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>6<br>-2 3 -1 5 -6 4</td><td>7</td><td>Đoạn 3, -1, 5 có tổng lớn nhất là 7.</td></tr><tr><td>4<br>-5 -2 -8 -1</td><td>-1</td><td>Khi mọi số đều âm, chọn phần tử lớn nhất là -1.</td></tr></table></div><h4>Bài 21: Cho n số nguyên dương và K dương. Đếm số đoạn liên tiếp có tổng đúng bằng K.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>5 5<br>1 2 3 2 1</td><td>2</td><td>Hai đoạn 2, 3 và 3, 2 có tổng bằng 5.</td></tr><tr><td>4 3<br>1 1 1 1</td><td>2</td><td>Có hai đoạn gồm ba số 1 liên tiếp.</td></tr></table></div><h4>Bài 22: Cho các mệnh giá tiền nguyên dương và số tiền S. Mỗi mệnh giá được dùng không giới hạn. Tìm số đồng ít nhất để tạo đúng S, nếu không thể thì in -1.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>3 11<br>1 5 7</td><td>3</td><td>Dùng ba đồng: 5 + 5 + 1 = 11.</td></tr><tr><td>2 3<br>2 4</td><td>-1</td><td>Không thể dùng các mệnh giá 2 và 4 để tạo đúng số tiền<br>3.</td></tr></table></div><h4>Bài 23: Nhập hai số nguyên dương a và b. Tìm ước chung lớn nhất của hai số.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>12 18</td><td>6</td><td>6 là ước chung lớn nhất của 12 và 18.</td></tr><tr><td>35 64</td><td>1</td><td>35 và 64 chỉ có ước chung dương là 1.</td></tr></table></div><h4>Bài 24: Nhập số nguyên dương n. In YES nếu n là số đối xứng, ngược lại in NO.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>12321</td><td>YES</td><td>Đọc từ trái sang phải hay từ phải sang trái đều được<br>12321.</td></tr><tr><td>12345</td><td>NO</td><td>Đảo ngược 12345 được 54321 nên số không đối xứng.</td></tr></table></div><h4>Bài 25: Nhập số nguyên không âm n. Tìm số Fibonacci thứ n, biết F₀ = 0, F₁ = 1 và Fₙ = Fₙ₋₁ + Fₙ₋₂.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>7</td><td>13</td><td>Dãy bắt đầu bằng 0, 1, 1, 2, 3, 5, 8, 13.</td></tr><tr><td>0</td><td>0</td><td>Số Fibonacci thứ 0 bằng 0.</td></tr></table></div><h4>Bài 26: Cho n số nguyên. Đếm số dương, số âm và số bằng 0. In kết quả theo thứ tự: số dương, số âm, số 0.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>7<br>-2 0 5 -1 3 0 8</td><td>3 2 2</td><td>Có 3 số dương, 2 số âm và 2 số 0.</td></tr><tr><td>5<br>0 0 0 -4 2</td><td>1 1 3</td><td>Có 1 số dương, 1 số âm và 3 số 0.</td></tr></table></div><h4>Bài 27: Cho n số nguyên. Tìm số lớn thứ hai phân biệt trong dãy. Nếu không tồn tại thì in -1.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>6<br>5 2 9 9 7 5</td><td>7</td><td>Số lớn nhất là 9 và số lớn thứ hai phân biệt là 7.</td></tr><tr><td>4<br>3 3 3 3</td><td>-1</td><td>Dãy chỉ có một giá trị phân biệt.</td></tr></table></div><h4>Bài 28: Cho n số nguyên và số x. In số lần xuất hiện của x và các vị trí của x theo thứ tự tăng dần. Vị trí đầu tiên được đánh số 1.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>7 3<br>1 3 5 3 3 2 8</td><td>3<br>2 4 5</td><td>Số 3 xuất hiện 3 lần tại các vị trí 2, 4 và 5.</td></tr><tr><td>5 9<br>2 4 6 8 10</td><td>0</td><td>Số 9 không xuất hiện trong dãy.</td></tr></table></div><h4>Bài 29: Cho n số nguyên. Sắp xếp dãy theo thứ tự tăng dần.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>5<br>3 -1 4 2 0</td><td>-1 0 2 3 4</td><td>Các số được sắp xếp từ nhỏ đến lớn.</td></tr><tr><td>6<br>5 2 5 1 2 3</td><td>1 2 2 3 5 5</td><td>Các phần tử trùng nhau vẫn được giữ lại.</td></tr></table></div><h4>Bài 30: Cho n số nguyên. Xóa các phần tử trùng nhau và giữ lại lần xuất hiện đầu tiên.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>5<br>2 1 2 3 1</td><td>2 1 3</td><td>Giữ lại lần xuất hiện đầu tiên của 2, 1 và 3.</td></tr><tr><td>4<br>7 7 7 7</td><td>7</td><td>Giá trị 7 chỉ được giữ lại một lần.</td></tr></table></div><h4>Bài 31: Cho hai dãy số nguyên. In các giá trị xuất hiện trong cả hai dãy theo thứ tự tăng dần, mỗi giá trị chỉ in một lần. Nếu không có giá trị chung thì in EMPTY.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>5 4<br>1 2 2 3 5<br>2 3 4 5</td><td>2 3 5</td><td>Các giá trị 2, 3 và 5 xuất hiện trong cả hai dãy.</td></tr><tr><td>3 3<br>1 2 3<br>4 5 6</td><td>EMPTY</td><td>Hai dãy không có giá trị chung.</td></tr></table></div><h4>Bài 32: Cho dãy n số nguyên và số k. Dịch vòng dãy sang phải k vị trí.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>5 2<br>1 2 3 4 5</td><td>4 5 1 2 3</td><td>Hai phần tử cuối được chuyển lên đầu dãy.</td></tr><tr><td>4 5<br>10 20 30 40</td><td>40 10 20 30</td><td>Dịch 5 vị trí tương đương dịch 1 vị trí với dãy có 4 phần tử.</td></tr></table></div><h4>Bài 33: Cho dãy n số nguyên và số k. Tìm tổng lớn nhất của đúng k phần tử liên tiếp.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>6 3<br>1 5 -2 4 3 2</td><td>9</td><td>Đoạn 4, 3, 2 có tổng lớn nhất là 9.</td></tr><tr><td>4 2<br>-5 -1 -3 -2</td><td>-4</td><td>Đoạn -1, -3 có tổng lớn nhất là -4.</td></tr></table></div><h4>Bài 34: Nhập một chuỗi. In YES nếu chuỗi đối xứng khi không phân biệt chữ hoa và chữ thường, ngược lại in NO.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>RaceCar</td><td>YES</td><td>Đổi về cùng kiểu chữ được racecar, là chuỗi đối xứng.</td></tr><tr><td>Python</td><td>NO</td><td>Đảo ngược Python không được chuỗi ban đầu.</td></tr></table></div><h4>Bài 35: Nhập một câu. Đếm số từ trong câu. Giữa hai từ có thể có nhiều dấu cách.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>hoc python rat vui</td><td>4</td><td>Câu gồm bốn từ: hoc, python, rat và vui.</td></tr><tr><td>Lap trinh</td><td>2</td><td>Câu gồm hai từ.</td></tr></table></div><h4>Bài 36: Nhập một câu. Xóa dấu cách thừa, chỉ giữ một dấu cách giữa hai từ và viết hoa chữ cái đầu câu.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>hoc python rat vui</td><td>Hoc python rat vui</td><td>Dấu cách thừa được xóa và chữ h đầu câu được viết hoa.</td></tr><tr><td>chao ban</td><td>Chao ban</td><td>Giữa hai từ chỉ còn một dấu cách.</td></tr></table></div><h4>Bài 37: Nhập một câu. Đảo ngược thứ tự các từ trong câu.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>hoc python rat vui</td><td>vui rat python hoc</td><td>Thứ tự các từ được đảo ngược.</td></tr><tr><td>mot hai ba</td><td>ba hai mot</td><td>Từ cuối được đưa lên đầu câu.</td></tr></table></div><h4>Bài 38: Nhập một chuỗi không chứa khoảng trắng. Tìm ký tự xuất hiện nhiều nhất và số lần xuất hiện của ký tự đó. Nếu hòa, chọn ký tự nhỏ hơn theo thứ tự từ điển.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>banana</td><td>a 3</td><td>Ký tự a xuất hiện nhiều nhất với 3 lần.</td></tr><tr><td>bcaacb</td><td>a 2</td><td>a, b và c cùng xuất hiện 2 lần nên chọn a.</td></tr></table></div></section><section id="chuong-13" class="chapter" hidden><h2 class="chapter-heading">Thuật toán cơ bản</h2><div class="subsection"><h3 id="chuong-13-do-phuc-tap">Độ phức tạp</h3><p>Độ phức tạp cho biết số thao tác tăng như thế nào khi dữ liệu nhiều lên. Gọi n là số phần tử: O(n) nghĩa là số thao tác tăng theo n, còn O(n²) tăng theo n².</p><div class="table-wrap"><table><tr><th>Độ phức tạp</th><th>Ví dụ</th></tr><tr><td>O(1)</td><td>Lấy một phần tử a[i] trong list</td></tr><tr><td>O(log n)</td><td>Tìm kiếm nhị phân</td></tr><tr><td>O(n)</td><td>Duyệt danh sách một lần</td></tr><tr><td>O(n log n)</td><td>Sắp xếp trộn (Merge sort)</td></tr><tr><td>O(n²)</td><td>Hai vòng lặp lồng nhau, mỗi vòng n lần</td></tr></table></div><div class="code-wrap"><button class="copy" type="button">Sao chép</button><pre><code>a = [3, 1, 4, 2]
+    print(name, score)</code></pre></div></div></section><section id="chuong-12" class="chapter" hidden><h2 class="chapter-heading">Bài tập tham khảo</h2><h4>Bài 1: Có n chiếc bánh và k học sinh. Chia đều bánh. In số bánh mỗi học sinh nhận và số bánh còn dư.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>17 5</td><td>3 2</td><td>Mỗi học sinh nhận 3 chiếc bánh, còn dư 2 chiếc.</td></tr><tr><td>20 4</td><td>5 0</td><td>Mỗi học sinh nhận 5 chiếc bánh và không còn dư.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n, k = map(int, input().split())
+print(n // k, n % k)</code></pre></div></details><h4>Bài 2: Có n viên kẹo chia cho 2 người. Người thứ nhất nhiều hơn người thứ hai đúng k viên. Tổng số kẹo phải chia hết cho 3. In số kẹo của hai người. Nếu không thể chia thì in -1. Hai số n và k thỏa mãn 0 ≤ k &lt; n ≤ 10⁹.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>12 2</td><td>7 5</td><td>Hai người nhận 7 và 5 viên. Hiệu bằng 2 và tổng 12 chia<br>hết cho 3.</td></tr><tr><td>10 4</td><td>-1</td><td>Tổng 10 không chia hết cho 3 nên không thỏa mãn.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n, k = map(int, input().split())
+if n % 3 != 0 or (n - k) % 2 != 0:
+    print(-1)
+else:
+    second = (n - k) // 2
+    print(second + k, second)</code></pre></div></details><h4>Bài 3: Có n viên kẹo chia cho 3 người. Người 1 nhiều hơn người 2 đúng a viên, người 2 nhiều hơn người 3 đúng b viên và người 3 nhận đúng c viên. In số kẹo của mỗi người. Nếu tổng không bằng n thì in -1. Các số n, a, b, c nằm trong đoạn từ 0 đến 10⁹.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>18 3 3 3</td><td>9 6 3</td><td>Người 3 nhận 3 viên, người 2 nhận 6 viên và người 1 nhận<br>9 viên. Tổng bằng 18.</td></tr><tr><td>20 4 1 2</td><td>-1</td><td>Ba người lần lượt nhận 7, 3 và 2 viên. Tổng là 12, không<br>bằng 20.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n, a, b, c = map(int, input().split())
+third = c
+second = third + b
+first = second + a
+if first + second + third == n:
+    print(first, second, third)
+else:
+    print(-1)</code></pre></div></details><h4>Bài 4: Nhập số nguyên dương n. Tính tổng S = 1² + 2² + 3² + ... + n².</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>3</td><td>14</td><td>1² + 2² + 3² = 14.</td></tr><tr><td>5</td><td>55</td><td>1² + 2² + 3² + 4² + 5² = 55.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n = int(input())
+total = 0
+for i in range(1, n + 1):
+    total += i * i
+print(total)</code></pre></div></details><h4>Bài 5: Cho hai số nguyên dương a và b. Tính tổng các số chẵn trong đoạn từ a đến b, bao gồm cả hai đầu mút.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>3 10</td><td>28</td><td>4 + 6 + 8 + 10 = 28.</td></tr><tr><td>1 5</td><td>6</td><td>2 + 4 = 6.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>a, b = map(int, input().split())
+total = 0
+for i in range(a, b + 1):
+    if i % 2 == 0:
+        total += i
+print(total)</code></pre></div></details><h4>Bài 6: Cho hai số nguyên dương m và n. In hình chữ nhật gồm m hàng và n cột bằng dấu *.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>3 5</td><td>*****<br>*****<br>*****</td><td>Có 3 hàng, mỗi hàng gồm 5 dấu *.</td></tr><tr><td>2 3</td><td>***<br>***</td><td>Có 2 hàng, mỗi hàng gồm 3 dấu *.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>m, n = map(int, input().split())
+
+for i in range(m):
+    for j in range(n):
+        print(&quot;*&quot;, end=&quot;&quot;)
+    print()</code></pre></div></details><h4>Bài 7: Cho k số nguyên. Tìm số nhỏ nhất trong dãy.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>5<br>3 7 -2 9 1</td><td>-2</td><td>-2 là số nhỏ nhất trong dãy.</td></tr><tr><td>4<br>8 5 6 2</td><td>2</td><td>2 là số nhỏ nhất trong dãy.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>k = int(input())
+a = list(map(int, input().split()))
+smallest = a[0]
+
+for i in range(1, k):
+    if a[i] &lt; smallest:
+        smallest = a[i]
+
+print(smallest)</code></pre></div></details><h4>Bài 8: Nhập số nguyên không âm n. Tính tổng các chữ số của n.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>2538</td><td>18</td><td>2 + 5 + 3 + 8 = 18.</td></tr><tr><td>9001</td><td>10</td><td>9 + 0 + 0 + 1 = 10.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n = int(input())
+total = 0
+
+while n &gt; 0:
+    total += n % 10
+    n //= 10
+
+print(total)</code></pre></div></details><h4>Bài 9: Nhập số nguyên dương n. Đếm các chữ số chẵn 0, 2, 4, 6, 8 xuất hiện trong n.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>1024</td><td>3</td><td>Các chữ số chẵn là 0, 2 và 4.</td></tr><tr><td>13579</td><td>0</td><td>Số đã cho không có chữ số chẵn.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n = int(input())
+count = 0
+
+while n &gt; 0:
+    digit = n % 10
+    if digit % 2 == 0:
+        count += 1
+    n //= 10
+
+print(count)</code></pre></div></details><h4>Bài 10: Nhập số nguyên dương n. In tam giác số gồm n dòng. Dòng thứ i in các số từ 1 đến i.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>4</td><td>1<br>1 2<br>1 2 3<br>1 2 3 4</td><td>Mỗi dòng sau có thêm một số ở cuối.</td></tr><tr><td>3</td><td>1<br>1 2<br>1 2 3</td><td>Tam giác có 3 dòng.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n = int(input())
+
+for i in range(1, n + 1):
+    for j in range(1, i + 1):
+        print(j, end=&quot; &quot;)
+    print()</code></pre></div></details><h4>Bài 11: Nhập số nguyên dương n. In tam giác số ngược gồm n dòng.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>4</td><td>1 2 3 4<br>1 2 3<br>1 2<br>1</td><td>Mỗi dòng sau bớt số cuối cùng.</td></tr><tr><td>3</td><td>1 2 3<br>1 2<br>1</td><td>Tam giác ngược có 3 dòng.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n = int(input())
+
+for i in range(n, 0, -1):
+    for j in range(1, i + 1):
+        print(j, end=&quot; &quot;)
+    print()</code></pre></div></details><h4>Bài 12: Nhập số nguyên n. In YES nếu n là số nguyên tố, ngược lại in NO.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>29</td><td>YES</td><td>29 là số nguyên tố.</td></tr><tr><td>21</td><td>NO</td><td>21 chia hết cho 3 nên không phải số nguyên tố.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n = int(input())
+is_prime = n &gt;= 2
+d = 2
+
+while is_prime and d * d &lt;= n:
+    if n % d == 0:
+        is_prime = False
+    d += 1
+
+if is_prime:
+    print(&quot;YES&quot;)
+else:
+    print(&quot;NO&quot;)</code></pre></div></details><h4>Bài 13: Nhập số nguyên dương n. In YES nếu n là số hoàn hảo, ngược lại in NO. Số hoàn hảo bằng tổng các ước dương thực sự của nó, không kể chính nó.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>6</td><td>YES</td><td>6 = 1 + 2 + 3 nên 6 là số hoàn hảo.</td></tr><tr><td>12</td><td>NO</td><td>Tổng các ước thực sự của 12 là 1 + 2 + 3 + 4 + 6 = 16.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n = int(input())
+total = 0
+
+for d in range(1, n):
+    if n % d == 0:
+        total += d
+
+if total == n:
+    print(&quot;YES&quot;)
+else:
+    print(&quot;NO&quot;)</code></pre></div></details><h4>Bài 14: Cho hai số nguyên dương a và b. Tìm bội chung nhỏ nhất của a và b.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>12 18</td><td>36</td><td>36 là bội chung nhỏ nhất của 12 và 18.</td></tr><tr><td>8 12</td><td>24</td><td>24 là bội chung nhỏ nhất của 8 và 12.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>a, b = map(int, input().split())
+
+if a &gt; b:
+    step = a
+else:
+    step = b
+
+multiple = step
+while multiple % a != 0 or multiple % b != 0:
+    multiple += step
+
+print(multiple)</code></pre></div></details><h4>Bài 15: Cho hai số nguyên dương a và b. Đếm số nguyên tố trong đoạn từ a đến b, bao gồm cả hai đầu mút.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>2 10</td><td>4</td><td>Các số nguyên tố là 2, 3, 5 và 7.</td></tr><tr><td>11 20</td><td>4</td><td>Các số nguyên tố là 11, 13, 17 và 19.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>def is_prime(n):
+    if n &lt; 2:
+        return False
+    d = 2
+    while d * d &lt;= n:
+        if n % d == 0:
+            return False
+        d += 1
+    return True
+
+a, b = map(int, input().split())
+count = 0
+for n in range(a, b + 1):
+    if is_prime(n):
+        count += 1
+print(count)</code></pre></div></details><h4>Bài 16: Cho n số nguyên và K. Đếm số cặp chỉ số (i, j), i &lt; j, sao cho a[i] + a[j] = K.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>5 6<br>1 5 2 4 5</td><td>3</td><td>Có hai cặp 1 + 5 và một cặp 2 + 4.</td></tr><tr><td>4 10<br>5 5 5 5</td><td>6</td><td>Bốn số 5 tạo được 6 cặp chỉ số có tổng bằng 10.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n, k = map(int, input().split())
+a = list(map(int, input().split()))
+count = 0
+
+for i in range(n):
+    for j in range(i + 1, n):
+        if a[i] + a[j] == k:
+            count += 1
+
+print(count)</code></pre></div></details><h4>Bài 17: Cho dãy n số nguyên. Tìm độ dài lớn nhất của một đoạn tăng liên tiếp.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>7<br>1 2 4 3 5 6 2</td><td>3</td><td>Hai đoạn 1, 2, 4 và 3, 5, 6 đều có độ dài 3.</td></tr><tr><td>6<br>5 4 3 2 1 0</td><td>1</td><td>Dãy giảm nên mỗi đoạn tăng chỉ có một phần tử.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n = int(input())
+a = list(map(int, input().split()))
+best = 1
+length = 1
+for i in range(1, n):
+    if a[i] &gt; a[i - 1]:
+        length += 1
+    else:
+        length = 1
+    if length &gt; best:
+        best = length
+print(best)</code></pre></div></details><h4>Bài 18: Với mỗi nhóm ký tự giống nhau đứng liền nhau, ghi ký tự đó rồi ghi số lần lặp.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>aaabbccccd</td><td>a3b2c4d1</td><td>a lặp 3 lần, b lặp 2 lần, c lặp 4 lần, d lặp 1 lần.</td></tr><tr><td>zzzzz</td><td>z5</td><td>Ký tự z xuất hiện liên tiếp 5 lần.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>s = input()
+result = &quot;&quot;
+i = 0
+while i &lt; len(s):
+    ch = s[i]
+    count = 0
+    while i &lt; len(s) and s[i] == ch:
+        count += 1
+        i += 1
+    result += ch + str(count)
+print(result)</code></pre></div></details><h4>Bài 19: Cho n số nguyên. Tìm số xuất hiện nhiều nhất. Nếu hòa, chọn số nhỏ nhất. In số được chọn và số lần xuất hiện của nó.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>7<br>2 3 2 5 3 2 3</td><td>2 3</td><td>Số 2 và 3 cùng xuất hiện 3 lần. Chọn số nhỏ hơn là 2.</td></tr><tr><td>6<br>4 1 4 2 4 1</td><td>4 3</td><td>Số 4 xuất hiện nhiều nhất với 3 lần.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n = int(input())
+parts = input().split()
+a = []
+for i in range(n):
+    a.append(int(parts[i]))
+
+best = a[0]
+best_count = 0
+for x in a:
+    count = 0
+    for y in a:
+        if y == x:
+            count += 1
+    if count &gt; best_count or (count == best_count and x &lt; best):
+        best = x
+        best_count = count
+
+print(best, best_count)</code></pre></div></details><h4>Bài 20: Cho n số nguyên là lợi nhuận từng ngày. Tìm tổng lớn nhất của một đoạn ngày liên tiếp không rỗng.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>6<br>-2 3 -1 5 -6 4</td><td>7</td><td>Đoạn 3, -1, 5 có tổng lớn nhất là 7.</td></tr><tr><td>4<br>-5 -2 -8 -1</td><td>-1</td><td>Khi mọi số đều âm, chọn phần tử lớn nhất là -1.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n = int(input())
+a = list(map(int, input().split()))
+ending = a[0]
+best = a[0]
+for i in range(1, n):
+    ending += a[i]
+    if a[i] &gt; ending:
+        ending = a[i]
+    if ending &gt; best:
+        best = ending
+print(best)</code></pre></div></details><h4>Bài 21: Cho n số nguyên dương và K dương. Đếm số đoạn liên tiếp có tổng đúng bằng K.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>5 5<br>1 2 3 2 1</td><td>2</td><td>Hai đoạn 2, 3 và 3, 2 có tổng bằng 5.</td></tr><tr><td>4 3<br>1 1 1 1</td><td>2</td><td>Có hai đoạn gồm ba số 1 liên tiếp.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n, k = map(int, input().split())
+a = list(map(int, input().split()))
+count = 0
+
+for i in range(n):
+    total = 0
+    for j in range(i, n):
+        total += a[j]
+        if total == k:
+            count += 1
+
+print(count)</code></pre></div></details><h4>Bài 22: Cho các mệnh giá tiền nguyên dương và số tiền S. Mỗi mệnh giá được dùng không giới hạn. Tìm số đồng ít nhất để tạo đúng S, nếu không thể thì in -1.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>3 11<br>1 5 7</td><td>3</td><td>Dùng ba đồng: 5 + 5 + 1 = 11.</td></tr><tr><td>2 3<br>2 4</td><td>-1</td><td>Không thể dùng các mệnh giá 2 và 4 để tạo đúng số tiền<br>3.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n, s = map(int, input().split())
+coins = list(map(int, input().split()))
+unreachable = s + 1
+best = [0]
+for amount in range(1, s + 1):
+    best.append(unreachable)
+
+# best[amount] lưu số đồng ít nhất để tạo amount.
+for amount in range(1, s + 1):
+    for coin in coins:
+        if coin &lt;= amount:
+            candidate = best[amount - coin] + 1
+            if candidate &lt; best[amount]:
+                best[amount] = candidate
+
+if best[s] == unreachable:
+    print(-1)
+else:
+    print(best[s])</code></pre></div></details><h4>Bài 23: Nhập hai số nguyên dương a và b. Tìm ước chung lớn nhất của hai số.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>12 18</td><td>6</td><td>6 là ước chung lớn nhất của 12 và 18.</td></tr><tr><td>35 64</td><td>1</td><td>35 và 64 chỉ có ước chung dương là 1.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>a, b = map(int, input().split())
+while b != 0:
+    remainder = a % b
+    a = b
+    b = remainder
+print(a)</code></pre></div></details><h4>Bài 24: Nhập số nguyên dương n. In YES nếu n là số đối xứng, ngược lại in NO.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>12321</td><td>YES</td><td>Đọc từ trái sang phải hay từ phải sang trái đều được<br>12321.</td></tr><tr><td>12345</td><td>NO</td><td>Đảo ngược 12345 được 54321 nên số không đối xứng.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n = int(input())
+remaining = n
+reversed_number = 0
+
+while remaining &gt; 0:
+    digit = remaining % 10
+    reversed_number = reversed_number * 10 + digit
+    remaining //= 10
+
+if reversed_number == n:
+    print(&quot;YES&quot;)
+else:
+    print(&quot;NO&quot;)</code></pre></div></details><h4>Bài 25: Nhập số nguyên không âm n. Tìm số Fibonacci thứ n, biết F₀ = 0, F₁ = 1 và Fₙ = Fₙ₋₁ + Fₙ₋₂.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>7</td><td>13</td><td>Dãy bắt đầu bằng 0, 1, 1, 2, 3, 5, 8, 13.</td></tr><tr><td>0</td><td>0</td><td>Số Fibonacci thứ 0 bằng 0.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n = int(input())
+a = 0
+b = 1
+for i in range(n):
+    next_value = a + b
+    a = b
+    b = next_value
+print(a)</code></pre></div></details><h4>Bài 26: Cho n số nguyên. Đếm số dương, số âm và số bằng 0. In kết quả theo thứ tự: số dương, số âm, số 0.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>7<br>-2 0 5 -1 3 0 8</td><td>3 2 2</td><td>Có 3 số dương, 2 số âm và 2 số 0.</td></tr><tr><td>5<br>0 0 0 -4 2</td><td>1 1 3</td><td>Có 1 số dương, 1 số âm và 3 số 0.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n = int(input())
+a = list(map(int, input().split()))
+positive = 0
+negative = 0
+zero = 0
+for x in a:
+    if x &gt; 0:
+        positive += 1
+    elif x &lt; 0:
+        negative += 1
+    else:
+        zero += 1
+print(positive, negative, zero)</code></pre></div></details><h4>Bài 27: Cho n số nguyên. Tìm số lớn thứ hai phân biệt trong dãy. Nếu không tồn tại thì in -1.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>6<br>5 2 9 9 7 5</td><td>7</td><td>Số lớn nhất là 9 và số lớn thứ hai phân biệt là 7.</td></tr><tr><td>4<br>3 3 3 3</td><td>-1</td><td>Dãy chỉ có một giá trị phân biệt.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n = int(input())
+a = list(map(int, input().split()))
+
+largest = a[0]
+for x in a:
+    if x &gt; largest:
+        largest = x
+
+second = 0
+found = False
+for x in a:
+    if x &lt; largest:
+        if not found or x &gt; second:
+            second = x
+            found = True
+
+if found:
+    print(second)
+else:
+    print(-1)</code></pre></div></details><h4>Bài 28: Cho n số nguyên và số x. In số lần xuất hiện của x và các vị trí của x theo thứ tự tăng dần. Vị trí đầu tiên được đánh số 1.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>7 3<br>1 3 5 3 3 2 8</td><td>3<br>2 4 5</td><td>Số 3 xuất hiện 3 lần tại các vị trí 2, 4 và 5.</td></tr><tr><td>5 9<br>2 4 6 8 10</td><td>0</td><td>Số 9 không xuất hiện trong dãy.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n, x = map(int, input().split())
+a = list(map(int, input().split()))
+positions = []
+for i in range(n):
+    if a[i] == x:
+        positions.append(i + 1)
+print(len(positions))
+if len(positions) &gt; 0:
+    print(*positions)</code></pre></div></details><h4>Bài 29: Cho n số nguyên. Sắp xếp dãy theo thứ tự tăng dần.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>5<br>3 -1 4 2 0</td><td>-1 0 2 3 4</td><td>Các số được sắp xếp từ nhỏ đến lớn.</td></tr><tr><td>6<br>5 2 5 1 2 3</td><td>1 2 2 3 5 5</td><td>Các phần tử trùng nhau vẫn được giữ lại.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n = int(input())
+a = list(map(int, input().split()))
+
+for i in range(n - 1):
+    for j in range(n - 1 - i):
+        if a[j] &gt; a[j + 1]:
+            temp = a[j]
+            a[j] = a[j + 1]
+            a[j + 1] = temp
+
+print(*a)</code></pre></div></details><h4>Bài 30: Cho n số nguyên. Xóa các phần tử trùng nhau và giữ lại lần xuất hiện đầu tiên.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>5<br>2 1 2 3 1</td><td>2 1 3</td><td>Giữ lại lần xuất hiện đầu tiên của 2, 1 và 3.</td></tr><tr><td>4<br>7 7 7 7</td><td>7</td><td>Giá trị 7 chỉ được giữ lại một lần.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n = int(input())
+a = list(map(int, input().split()))
+result = []
+
+for x in a:
+    if x not in result:
+        result.append(x)
+
+print(*result)</code></pre></div></details><h4>Bài 31: Cho hai dãy số nguyên. In các giá trị xuất hiện trong cả hai dãy theo thứ tự tăng dần, mỗi giá trị chỉ in một lần. Nếu không có giá trị chung thì in EMPTY.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>5 4<br>1 2 2 3 5<br>2 3 4 5</td><td>2 3 5</td><td>Các giá trị 2, 3 và 5 xuất hiện trong cả hai dãy.</td></tr><tr><td>3 3<br>1 2 3<br>4 5 6</td><td>EMPTY</td><td>Hai dãy không có giá trị chung.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n, m = map(int, input().split())
+a = list(map(int, input().split()))
+b = list(map(int, input().split()))
+common = []
+
+for x in a:
+    if x in b and x not in common:
+        common.append(x)
+
+if len(common) == 0:
+    print(&quot;EMPTY&quot;)
+else:
+    common.sort()
+    print(*common)</code></pre></div></details><h4>Bài 32: Cho dãy n số nguyên và số k. Dịch vòng dãy sang phải k vị trí.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>5 2<br>1 2 3 4 5</td><td>4 5 1 2 3</td><td>Hai phần tử cuối được chuyển lên đầu dãy.</td></tr><tr><td>4 5<br>10 20 30 40</td><td>40 10 20 30</td><td>Dịch 5 vị trí tương đương dịch 1 vị trí với dãy có 4 phần tử.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n, k = map(int, input().split())
+a = list(map(int, input().split()))
+k %= n
+result = []
+
+for i in range(n - k, n):
+    result.append(a[i])
+for i in range(n - k):
+    result.append(a[i])
+
+print(*result)</code></pre></div></details><h4>Bài 33: Cho dãy n số nguyên và số k. Tìm tổng lớn nhất của đúng k phần tử liên tiếp.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>6 3<br>1 5 -2 4 3 2</td><td>9</td><td>Đoạn 4, 3, 2 có tổng lớn nhất là 9.</td></tr><tr><td>4 2<br>-5 -1 -3 -2</td><td>-4</td><td>Đoạn -1, -3 có tổng lớn nhất là -4.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>n, k = map(int, input().split())
+a = list(map(int, input().split()))
+best = sum(a[0:k])
+
+for i in range(1, n - k + 1):
+    total = 0
+    for j in range(i, i + k):
+        total += a[j]
+    if total &gt; best:
+        best = total
+
+print(best)</code></pre></div></details><h4>Bài 34: Nhập một chuỗi. In YES nếu chuỗi đối xứng khi không phân biệt chữ hoa và chữ thường, ngược lại in NO.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>RaceCar</td><td>YES</td><td>Đổi về cùng kiểu chữ được racecar, là chuỗi đối xứng.</td></tr><tr><td>Python</td><td>NO</td><td>Đảo ngược Python không được chuỗi ban đầu.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>s = input().lower()
+symmetric = True
+for i in range(len(s) // 2):
+    if s[i] != s[len(s) - 1 - i]:
+        symmetric = False
+if symmetric:
+    print(&quot;YES&quot;)
+else:
+    print(&quot;NO&quot;)</code></pre></div></details><h4>Bài 35: Nhập một câu. Đếm số từ trong câu. Giữa hai từ có thể có nhiều dấu cách.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>hoc python rat vui</td><td>4</td><td>Câu gồm bốn từ: hoc, python, rat và vui.</td></tr><tr><td>Lap trinh</td><td>2</td><td>Câu gồm hai từ.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>s = input()
+print(len(s.split()))</code></pre></div></details><h4>Bài 36: Nhập một câu. Xóa dấu cách thừa, chỉ giữ một dấu cách giữa hai từ và viết hoa chữ cái đầu câu.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>hoc python rat vui</td><td>Hoc python rat vui</td><td>Dấu cách thừa được xóa và chữ h đầu câu được viết hoa.</td></tr><tr><td>chao ban</td><td>Chao ban</td><td>Giữa hai từ chỉ còn một dấu cách.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>s = &quot; &quot;.join(input().split())
+print(s[:1].upper() + s[1:])</code></pre></div></details><h4>Bài 37: Nhập một câu. Đảo ngược thứ tự các từ trong câu.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>hoc python rat vui</td><td>vui rat python hoc</td><td>Thứ tự các từ được đảo ngược.</td></tr><tr><td>mot hai ba</td><td>ba hai mot</td><td>Từ cuối được đưa lên đầu câu.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>words = input().split()
+words.reverse()
+print(&quot; &quot;.join(words))</code></pre></div></details><h4>Bài 38: Nhập một chuỗi không chứa khoảng trắng. Tìm ký tự xuất hiện nhiều nhất và số lần xuất hiện của ký tự đó. Nếu hòa, chọn ký tự nhỏ hơn theo thứ tự từ điển.</h4><div class="table-wrap"><table><tr><th>Input</th><th>Output</th><th>Giải thích</th></tr><tr><td>banana</td><td>a 3</td><td>Ký tự a xuất hiện nhiều nhất với 3 lần.</td></tr><tr><td>bcaacb</td><td>a 2</td><td>a, b và c cùng xuất hiện 2 lần nên chọn a.</td></tr></table></div><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button type="button" class="copy">Sao chép</button><pre><code>s = input()
+best = s[0]
+best_count = 0
+
+for ch in s:
+    count = 0
+    for other in s:
+        if other == ch:
+            count += 1
+    if count &gt; best_count or (count == best_count and ch &lt; best):
+        best = ch
+        best_count = count
+
+print(best, best_count)</code></pre></div></details></section><section id="chuong-13" class="chapter" hidden><h2 class="chapter-heading">Thuật toán cơ bản</h2><div class="subsection"><h3 id="chuong-13-do-phuc-tap">Độ phức tạp</h3><p>Độ phức tạp cho biết số thao tác tăng như thế nào khi dữ liệu nhiều lên. Gọi n là số phần tử: O(n) nghĩa là số thao tác tăng theo n, còn O(n²) tăng theo n².</p><div class="table-wrap"><table><tr><th>Độ phức tạp</th><th>Ví dụ</th></tr><tr><td>O(1)</td><td>Lấy một phần tử a[i] trong list</td></tr><tr><td>O(log n)</td><td>Tìm kiếm nhị phân</td></tr><tr><td>O(n)</td><td>Duyệt danh sách một lần</td></tr><tr><td>O(n log n)</td><td>Sắp xếp trộn (Merge sort)</td></tr><tr><td>O(n²)</td><td>Hai vòng lặp lồng nhau, mỗi vòng n lần</td></tr></table></div><div class="code-wrap"><button class="copy" type="button">Sao chép</button><pre><code>a = [3, 1, 4, 2]
 
 # O(n): duyệt n phần tử
 for x in a:
@@ -134,7 +473,7 @@ for x in a:
 for x in a:
     print(x * 2)
 
-# Tổng: n + n = 2n lần, độ phức tạp O(n)</code></pre></div></div><div class="subsection" hidden><h3 id="chuong-13-toan-hoc">Toán học</h3><h4>Số nguyên tố (Prime number)</h4><p>Số nguyên tố là số nguyên lớn hơn 1, chỉ có hai ước dương là 1 và chính nó. Ví dụ: 2, 3, 5, 7, 11.</p><p><u>Cách 1</u>: đếm ước số.</p><p>Duyệt từ 1 đến n, đếm các số chia hết n. Nếu có đúng 2 ước thì n là số nguyên tố.</p><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button class="copy" type="button">Sao chép</button><pre><code>def is_prime(n):
+# Tổng: n + n = 2n lần, độ phức tạp O(n)</code></pre></div></div><div class="subsection" hidden><h3 id="chuong-13-toan-hoc">Toán học</h3><h4>Số nguyên tố (Prime number)</h4><p>Số nguyên tố là số nguyên lớn hơn 1, chỉ có hai ước dương là 1 và chính nó. Ví dụ: 2, 3, 5, 7, 11.</p><p><u>Cách 1</u>: đếm ước số.</p><p>Duyệt từng số i từ 1 đến n. Nếu n chia hết cho i thì đếm thêm một ước. Nếu có đúng 2 ước thì n là số nguyên tố.</p><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button class="copy" type="button">Sao chép</button><pre><code>def is_prime(n):
     count = 0
     for i in range(1, n + 1):
         if n % i == 0:
@@ -180,21 +519,21 @@ print(gcd(24, 18))  # 6</code></pre></div></details><p><u>Cách 3</u>: Euclid d�
     return a
 
 print(gcd(24, 18))  # 6
-print(gcd(0, 18))   # 18</code></pre></div></details><h4>Bội chung nhỏ nhất (Least common multiple — LCM)</h4><p>BCNN của hai số khác 0 là số nguyên dương nhỏ nhất chia hết cho cả hai số. Ví dụ: BCNN(6, 8) = 24.</p><p><u>Cách cơ bản</u>: xét lần lượt các bội của số lớn hơn, dừng khi tìm được số chia hết cho cả hai. Ví dụ với 6 và 8: thử 8, 16, 24; số 24 chia hết cho cả 6 và 8.</p><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button class="copy" type="button">Sao chép</button><pre><code>def lcm(a, b):
+print(gcd(0, 18))   # 18</code></pre></div></details><h4>Bội chung nhỏ nhất (Least common multiple — LCM)</h4><p>BCNN của hai số nguyên dương là một số nguyên dương nhỏ nhất chia hết cho cả hai số. Ví dụ: BCNN(6, 8) = 24.</p><p><u>Cách cơ bản</u>: xét lần lượt các bội của số lớn hơn, dừng khi tìm được số chia hết cho cả hai. Ví dụ với 6 và 8: thử 8, 16, 24; số 24 chia hết cho cả 6 và 8.</p><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button class="copy" type="button">Sao chép</button><pre><code>def lcm(a, b):
     step = max(a, b)
     n = step
     while n % a != 0 or n % b != 0:
         n += step
     return n
 
-print(lcm(6, 8))  # 24</code></pre></div></details><p><u>Cách tối ưu</u>: dùng công thức BCNN(a, b) = (a × b) / UCLN(a, b). Tính UCLN bằng Euclid, rồi chia trước khi nhân: (a // UCLN(a, b)) × b.</p><p>VD: UCLN(6, 8) = 2, nên BCNN(6, 8) = (6 // 2) × 8 = 24.</p><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button class="copy" type="button">Sao chép</button><pre><code>def gcd(a, b):
+print(lcm(6, 8))  # 24</code></pre></div></details><p><u>Cách tối ưu</u>: dùng công thức BCNN(a, b) = (a × b) / UCLN(a, b). Tính UCLN bằng Euclid, rồi lấy tích a × b chia cho UCLN.</p><p>VD: UCLN(6, 8) = 2, nên BCNN(6, 8) = (6 × 8) // 2 = 24.</p><details class="code-answer"><summary>Hiển thị đáp án</summary><div class="code-wrap"><button class="copy" type="button">Sao chép</button><pre><code>def gcd(a, b):
     while b != 0:
         a, b = b, a % b
     return a
 
 
 def lcm(a, b):
-    return (a // gcd(a, b)) * b
+    return (a * b) // gcd(a, b)
 
 print(lcm(6, 8))  # 24</code></pre></div></details></div><div class="subsection" hidden><h3 id="chuong-13-tim-kiem">Tìm kiếm</h3><p>Mục tiêu: tìm vị trí của target trong danh sách a. Các hàm dưới đây trả về index bắt đầu từ 0, hoặc -1 nếu không tìm thấy.</p><h4>Tìm kiếm tuần tự (Linear search)</h4><p>Kiểm tra từ đầu đến cuối, dừng ngay khi gặp giá trị cần tìm. Cách này dùng được cả khi danh sách chưa sắp xếp; nếu có nhiều phần tử bằng target, hàm trả về vị trí đầu tiên.</p><div class="code-wrap"><button class="copy" type="button">Sao chép</button><pre><code>def linear_search(a, target):
     for i in range(len(a)):
@@ -271,4 +610,29 @@ print(fibonacci(4))  # 3</code></pre></div><h4>Dãy Pell</h4><p>Dãy bắt đầ
         return 1
     return 2 * pell(n - 1) + pell(n - 2)
 
-print(pell(4))  # 12</code></pre></div></div></section></div><p id="empty" hidden>Không tìm thấy nội dung phù hợp. Hãy thử từ khóa khác.</p></main><a class="back-top" href="#" aria-label="Về đầu trang">Lên đầu</a><script src="book.js"></script></body></html>
+print(pell(4))  # 12</code></pre></div></div><div class="subsection" hidden><h3 id="chuong-13-quy-hoach-dong">Quy hoạch động</h3><p>Quy hoạch động lưu kết quả của các bài toán nhỏ để dùng lại khi tính kết quả lớn hơn.</p><h4>Ví dụ: Dãy Fibonacci</h4><ul><li>Lưu hai giá trị đầu: <code>f[0] = 0</code> và <code>f[1] = 1</code>.</li><li>Tính lần lượt từ nhỏ đến lớn. Mỗi số mới bằng tổng hai số liền trước.</li></ul><div class="code-wrap"><button class="copy" type="button">Sao chép</button><pre><code>def fibonacci(n):
+    f = [0] * (n + 1)
+    if n &gt;= 1:
+        f[1] = 1
+
+    for i in range(2, n + 1):
+        f[i] = f[i - 1] + f[i - 2]
+
+    return f[n]
+
+print(fibonacci(6))  # 8</code></pre></div><h4>Ví dụ: Đổi tiền</h4><p>Có các đồng mệnh giá 1, 3 và 4. Mỗi mệnh giá được dùng nhiều lần. Tìm số đồng ít nhất để đổi đúng 6.</p><ul><li><code>best[0] = 0</code>: cần 0 đồng để tạo số tiền 0.</li><li>Khi chọn thêm một đồng mệnh giá <code>coin</code>, thử lấy <code>best[amount - coin] + 1</code> và giữ kết quả nhỏ nhất.</li><li>Dùng <code>s + 1</code> để đánh dấu số tiền chưa đổi được.</li></ul><div class="code-wrap"><button class="copy" type="button">Sao chép</button><pre><code>coins = [1, 3, 4]
+s = 6
+best = [s + 1] * (s + 1)
+best[0] = 0
+
+for amount in range(1, s + 1):
+    for coin in coins:
+        if coin &lt;= amount:
+            candidate = best[amount - coin] + 1
+            if candidate &lt; best[amount]:
+                best[amount] = candidate
+
+if best[s] == s + 1:
+    print(-1)
+else:
+    print(best[s])  # 2</code></pre></div><p>Kết quả: 2 đồng, vì 6 = 3 + 3.</p></div></section></div><p id="empty" hidden>Không tìm thấy nội dung phù hợp. Hãy thử từ khóa khác.</p></main><script src="book.js"></script></body></html>
