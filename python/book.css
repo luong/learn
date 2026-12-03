@@ -7,3 +7,9 @@
 .algorithm-steps{list-style:none;counter-reset:algorithm-step;padding-left:20px}.algorithm-steps>li{counter-increment:algorithm-step;position:relative;padding-left:2.2em;margin:10px 0}.algorithm-steps>li::before{content:"b" counter(algorithm-step) ".";position:absolute;left:0;font-weight:normal}
 
 .code-answer{margin:20px 0}.code-answer>summary{display:list-item;width:fit-content;cursor:pointer;padding:8px 14px;border:1px solid var(--line);border-radius:7px;background:var(--soft);color:var(--accent);font-size:14px}.code-answer>summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.code-answer .code-wrap{margin-top:12px}
+.topbar .label-mobile{display:none}
+.menu-icon{display:block;width:17px;height:2px;margin:5px 0;background:currentColor;border-radius:2px;box-shadow:0 -5px currentColor,0 5px currentColor}
+@media(max-width:720px){
+ .topbar .label-desktop{display:none}
+ .topbar .label-mobile{display:inline}
+}
