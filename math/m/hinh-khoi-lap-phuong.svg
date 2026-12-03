@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" role="img" aria-labelledby="shape">
+  <title id="shape">Hình lập phương</title>
+  <g fill="none" stroke="#294a72" stroke-width="2" stroke-linejoin="round">
+    <path d="M40 46H120V126H40ZM40 46l30-27h80v80l-30 27m0-80 30-27"/>
+    <path d="M40 126l30-27h80M70 19v80" stroke-dasharray="5 4"/>
+  </g>
+  <g fill="#294a72" font-family="system-ui, sans-serif" font-size="15" font-style="italic"><text x="78" y="144">a</text></g>
+</svg>

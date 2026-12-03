@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 244" role="img" aria-labelledby="graph-title">
+  <title id="graph-title">Hai đường thẳng y bằng x cộng 1 và y bằng âm x cộng 1</title>
+  <path d="M55 34V213M105 34V213M155 34V213M255 34V213M305 34V213M355 34V213M55 42H355M55 82H355M55 122H355M55 202H355" fill="none" stroke="#dbe4ef"/>
+  <path d="M34 162H389l-7-4m7 4-7 4M205 221V21l-4 7m4-7 4 7" fill="none" stroke="#405675" stroke-width="1.5"/>
+  <path d="M95 210L310 38" fill="none" stroke="#2266ad" stroke-width="2.5"/>
+  <path d="M100 38L315 210" fill="none" stroke="#ad4a36" stroke-width="2.5" stroke-dasharray="6 3"/>
+  <g fill="#324760">
+    <circle cx="155" cy="162" r="3"/><circle cx="255" cy="162" r="3"/><circle cx="205" cy="122" r="3"/>
+    <g font-family="system-ui,sans-serif" font-size="14">
+      <text x="395" y="167">x</text><text x="214" y="24">y</text>
+      <text x="210" y="179">0</text><text x="147" y="179">−1</text><text x="251" y="179">1</text>
+      <text x="212" y="118">1</text>
+      <text x="314" y="47" fill="#2266ad">y = x + 1</text>
+      <text x="18" y="47" fill="#ad4a36">y = −x + 1</text>
+    </g>
+  </g>
+</svg>

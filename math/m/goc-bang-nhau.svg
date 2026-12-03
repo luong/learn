@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 192" role="img" aria-labelledby="title">
+  <title id="title">Hai đường thẳng song song a và b bị cắt bởi đường thẳng c tại A và B</title>
+  <g fill="none" stroke="#294a72" stroke-width="2.5" stroke-linecap="round">
+    <path d="M28 62H332M28 130H332M126 174L226 18"/>
+  </g>
+  <g fill="#294a72" font-family="system-ui,sans-serif" font-size="16">
+    <text x="337" y="66">a</text><text x="337" y="134">b</text><text x="234" y="23">c</text>
+    <text x="173" y="45">A₁</text><text x="216" y="51">A₂</text>
+    <text x="207" y="86">A₃</text><text x="161" y="80">A₄</text>
+    <text x="126" y="114">B₁</text><text x="177" y="119">B₂</text>
+    <text x="163" y="155">B₃</text><text x="112" y="149">B₄</text>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" role="img" aria-labelledby="shape">
+  <title id="shape">Hình lăng trụ đứng</title>
+  <g fill="none" stroke="#294a72" stroke-width="2" stroke-linejoin="round">
+    <path d="M47 55L106 20l53 49ZM47 55v62l112 14V69"/>
+    <path d="M47 117l59-35 53 49M106 20v62" stroke-dasharray="5 4"/>
+  </g>
+  <g fill="#294a72" font-family="system-ui, sans-serif" font-size="15" font-style="italic"><text x="164" y="104">h</text></g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" role="img" aria-labelledby="shape">
+  <title id="shape">Hình nón</title>
+  <g fill="none" stroke="#294a72" stroke-width="2" stroke-linejoin="round">
+    <path d="M100 15L47 115a53 17 0 0 0 106 0ZM100 115h53"/>
+    <path d="M47 115a53 17 0 0 1 106 0M100 15v100" stroke-dasharray="5 4"/>
+  </g>
+  <g fill="#294a72" font-family="system-ui, sans-serif" font-size="15" font-style="italic"><text x="84" y="70">h</text><text x="132" y="67">ℓ</text><text x="123" y="112">r</text></g>
+</svg>

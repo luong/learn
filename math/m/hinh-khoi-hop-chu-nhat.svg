@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" role="img" aria-labelledby="shape">
+  <title id="shape">Hình hộp chữ nhật</title>
+  <g fill="none" stroke="#294a72" stroke-width="2" stroke-linejoin="round">
+    <path d="M25 53H127V122H25ZM25 53l42-29h102v69l-42 29m0-69 42-29"/>
+    <path d="M25 122l42-29h102M67 24v69" stroke-dasharray="5 4"/>
+  </g>
+  <g fill="#294a72" font-family="system-ui, sans-serif" font-size="15" font-style="italic"><text x="73" y="141">a</text><text x="157" y="119">b</text><text x="10" y="91">h</text></g>
+</svg>
