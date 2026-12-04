@@ -1,7 +1,7 @@
 .it-book{background:var(--bg);color:var(--ink);font-size:17px}
 .it-book .topbar .brand{white-space:nowrap}
 .it-book .topbar .tools{gap:10px}
-.it-book #search{width:clamp(140px,26vw,280px);padding:6px 8px}
+.it-book #search{width:var(--header-search-width);padding:6px 8px}
 .it-book #sidebar{padding-top:12px}
 .it-grade-picker{margin-bottom:12px}
 .it-grade-picker select{width:100%;min-width:0;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui}
@@ -13,7 +13,7 @@
 @media(max-width:720px){
  .it-book .topbar{padding-inline:10px;gap:8px}
  .it-book .topbar .brand{font-size:17px}
- .it-book #search{width:min(43vw,180px);font-size:12px}
+ .it-book #search{font-size:12px}
 }
 
 .it-book .storage-tables{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
@@ -28,7 +28,7 @@
 }
 .it-book #practiceTab{flex:none}
 .it-book #quiz{margin:0;border:0;border-radius:0;box-shadow:none;overflow:visible}
-.it-book .quiz-top{padding:0 0 12px;border-bottom:1px solid var(--line)}
+.it-book .quiz-top{padding:0 0 12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
 .it-book .q-stats{display:flex;align-items:center;gap:8px}
 .it-book .q-stat{display:flex;align-items:baseline;gap:6px;padding:4px 8px;border-radius:8px;background:var(--bg);white-space:nowrap}
 .it-book .q-stat span{font-size:13px}
@@ -41,14 +41,22 @@
  .it-book .q-stat .stat-short{display:inline}
  .it-book .q-stats{gap:4px}
  .it-book .q-stat{gap:3px;padding:3px 5px}
+ .it-book .q-stat span{font-size:12px}
+ .it-book .q-stat b{font-size:13px}
 }
 .it-book .quiz-area{padding:0}
-.it-book .q-question{margin:14px 0;font-weight:650;overflow-wrap:anywhere}
-.it-book .q-option{padding:9px 12px;border-radius:8px}
+.it-book .q-question{font-size:inherit;font-weight:400;margin:14px 0;overflow-wrap:anywhere}
+.it-book .q-question :is(b,strong){font-weight:inherit}
+.it-book .q-options{gap:8px}
+.it-book .q-option{align-items:flex-start;gap:8px;padding:9px 12px;border-radius:8px}
+.it-book .q-option > span{flex:1}
 .it-book .q-option.selected{background:var(--soft);border-color:var(--accent)}
-.it-book .q-option input{accent-color:var(--accent)}
-.it-book .q-actions{justify-content:flex-start;margin:12px 0}
+.it-book #quiz input[type=radio]{accent-color:var(--accent);margin-top:.55em}
+.it-book .q-actions{justify-content:flex-start;flex-wrap:wrap;gap:8px;margin:12px 0}
+.it-book .q-feedback{font-size:14px}
+.it-book #quiz img{display:block;max-width:100%;height:auto;margin:8px auto}
 .it-book .q-actions button{flex:none}
+.it-book #quiz #check{margin-top:12px;padding:8px 16px;font-size:16px;font-weight:700}
 .it-book .practice-footer{display:flex;justify-content:flex-end;margin-top:16px}
 .it-book .reset-link{padding:0;border:0;background:none;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .it-book .reset-dialog{width:min(380px,calc(100% - 24px));padding:20px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}

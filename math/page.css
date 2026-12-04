@@ -1,7 +1,7 @@
 .math-landing{--blue:var(--accent)}
 .math-landing .brand{white-space:nowrap}
 .math-landing .tools{gap:12px;min-width:0}
-.math-landing #search{width:clamp(92px,22vw,240px);padding:6px 8px}
+.math-landing #search{width:var(--header-search-width);padding:6px 8px}
 .tool-divider{color:var(--line)}
 .math-landing #sidebar{padding-top:22px}
 .grade-picker{display:flex;align-items:center;gap:10px;margin-bottom:12px}
@@ -70,6 +70,7 @@
 .landing-practice .short-input{width:min(100%,240px);padding:6px 9px;border:1px solid var(--line);border-radius:7px;color:var(--ink)}
 .landing-practice .answer-help,.landing-practice .feedback{font-size:14px;color:var(--muted)}
 .landing-practice .action,.landing-practice .demo-nav button{padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:var(--soft);color:var(--accent);font-size:14px}
+.landing-practice #check{margin-top:12px;padding:8px 16px;font-size:16px;font-weight:700}
 .landing-practice .action:disabled{opacity:.5;cursor:default}
 .landing-practice .actions,.landing-practice .demo-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .landing-practice .demo-nav button[aria-pressed=true]{border-color:var(--accent)}

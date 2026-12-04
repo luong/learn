@@ -20,7 +20,13 @@ function showChapter(id, scroll = false) {
   const subsections = [...current.querySelectorAll('.subsection')];
   const selected = target?.closest('.subsection') || subsections[0];
   subsections.forEach(section => { section.hidden = section !== selected; });
-  currentSectionId = selected?.querySelector('h3[id]').id || currentId;
+  const sectionHeading = selected?.querySelector('h3[id]');
+  currentSectionId = sectionHeading?.id || currentId;
+  if (sectionHeading) {
+    const chapterLink = links.find(link => link.hash === `#${currentId}`);
+    current.querySelector('.chapter-heading').textContent =
+      `${chapterLink.textContent.trim()} / ${sectionHeading.textContent.trim()}`;
+  }
   document.querySelectorAll('.submenu a').forEach(link => link.classList.toggle('active', link.hash === `#${currentSectionId}`));
   document.querySelector('#empty').hidden = true;
   save('python-book-chapter', currentSectionId);
