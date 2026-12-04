@@ -32,7 +32,6 @@ function showChapter(id, scroll = false) {
   save('python-book-chapter', currentSectionId);
   BookLayout.setMenu(false);
   if (scroll) window.scrollTo({top: 0, behavior: 'instant'});
-  updateReading();
 }
 const last = read('python-book-chapter');
 const initialId = location.hash.slice(1) || last;
@@ -69,13 +68,4 @@ document.querySelectorAll('.copy').forEach(button => button.addEventListener('cl
   } catch { button.textContent = 'Hãy chọn mã để chép'; }
   setTimeout(() => { button.textContent = 'Sao chép'; }, 1800);
 }));
-let pending = false;
-function updateReading() {
-  pending = false;
-  const height = document.documentElement.scrollHeight - innerHeight;
-  document.querySelector('#progress').style.width = `${height > 0 ? scrollY / height * 100 : 0}%`;
-
-}
-addEventListener('scroll', () => { if (!pending) { pending = true; requestAnimationFrame(updateReading); } }, {passive:true});
-addEventListener('resize', updateReading);
 showChapter(initialId);

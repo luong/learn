@@ -1,5 +1,4 @@
 /* Python handbook content and header labels. */
-#progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:10}
 .brand span{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
 #search-status{font-size:13px;color:var(--muted);margin:6px 0;min-height:20px}
 .quiz{display:block;border-top:1px solid var(--line);margin-top:24px;padding:20px 10px;font-size:14px;font-weight:650}

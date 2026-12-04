@@ -64,7 +64,7 @@ footer{font-size:14px;color:var(--muted);padding:20px 0 45px}
   html{scroll-behavior:auto}
 }
 @media print{
-  .topbar,#sidebar,#progress,.copy,#resume{display:none!important}
+  .topbar,#sidebar,.copy,#resume{display:none!important}
   main{margin:0;padding:0;max-width:none}
   .chapter{border:0;padding:0;break-before:page}
   .table-wrap{overflow:visible}
