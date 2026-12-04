@@ -8,7 +8,7 @@
 .grade-picker select{min-width:0;flex:1;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
 .topic-group{margin:10px 10px 4px;color:var(--muted);font-size:13px;font-weight:650}
 .lesson-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
-.practice-link{flex:none;padding:5px 10px;border:1px solid var(--line);border-radius:7px;background:var(--soft);font-size:14px;font-weight:650}
+.practice-link{flex:none;padding:5px 10px;border:1px solid var(--line);border-radius:7px;background:var(--soft);font-size:14px;font-weight:400}
 #lesson-title{margin:0}
 #lesson-body{min-width:0;overflow-wrap:anywhere}
 #lesson-body :is(h2,h3){color:var(--ink);font-size:21px;line-height:1.5;letter-spacing:normal;margin:34px 0 14px}
@@ -70,7 +70,7 @@
 .landing-practice .short-input{width:min(100%,240px);padding:6px 9px;border:1px solid var(--line);border-radius:7px;color:var(--ink)}
 .landing-practice .answer-help,.landing-practice .feedback{font-size:14px;color:var(--muted)}
 .landing-practice .action,.landing-practice .demo-nav button{padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:var(--soft);color:var(--accent);font-size:14px}
-.landing-practice #check{margin-top:12px;padding:8px 16px;font-size:16px;font-weight:700}
+.landing-practice #check{margin-top:12px;padding:8px 16px;font-size:16px;font-weight:400}
 .landing-practice .action:disabled{opacity:.5;cursor:default}
 .landing-practice .actions,.landing-practice .demo-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .landing-practice .demo-nav button[aria-pressed=true]{border-color:var(--accent)}
@@ -101,7 +101,7 @@
 .calculator-mode select{padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
 .calculator-keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
 .calculator-keys button{min-height:35px;padding:3px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font-size:14px}
-.calculator-keys .calculate-key{background:var(--accent);color:var(--paper);font-weight:700}
+.calculator-keys .calculate-key{background:var(--accent);color:var(--paper)}
 
 .calculator-mode-picker{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px}
 .calculator-mode-picker select{flex:1;min-width:0}
@@ -136,7 +136,7 @@
 .calculator-navigation .calc-control button{width:27px;height:27px;min-width:0;min-height:0;padding:0;border:1px solid #d8dbd6;border-radius:50%;background:linear-gradient(145deg,#f5f6f2,#8a928c 61%,#dce0db);box-shadow:0 2px #111714}
 .calculator-navigation .calc-control button[aria-pressed=true]{background:#eed882;outline:2px solid #eed882;outline-offset:2px}
 .calc-direction{position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,17px);width:min(100%,82px);margin:auto}
-.calculator-navigation .calc-direction button{min-width:0;min-height:0;padding:0;border:1px solid #d2d6d1;background:#acb4ad;color:#222;font-weight:700;line-height:1}
+.calculator-navigation .calc-direction button{min-width:0;min-height:0;padding:0;border:1px solid #d2d6d1;background:#acb4ad;color:#222;line-height:1}
 .calc-direction [data-move="-1"]{grid-area:2/1;border-radius:10px 3px 3px 10px}
 .calc-direction [data-move="1"]{grid-area:2/3;border-radius:3px 10px 10px 3px}
 .calc-direction [data-edge=start]{grid-area:1/2;border-radius:10px 10px 3px 3px}
@@ -149,7 +149,7 @@
 .calculator-numeric{grid-template-columns:repeat(5,minmax(0,1fr));padding-top:5px}
 .calc-key-slot{min-width:0}
 .calc-key-legend{display:block;min-height:10px;color:#e7d98b;text-align:center;font-size:8px;font-weight:700;line-height:1.2}
-.calculator-keys button{width:100%;min-height:29px;padding:1px;border:1px solid #59615d;border-radius:6px;background:linear-gradient(#454d49,#2d3531);color:#fff;font-size:13px;font-weight:700;box-shadow:0 2px #141915}
+.calculator-keys button{width:100%;min-height:29px;padding:1px;border:1px solid #59615d;border-radius:6px;background:linear-gradient(#454d49,#2d3531);color:#fff;font-size:13px;box-shadow:0 2px #141915}
 .calculator-numeric button{min-height:35px;border-color:#c8cec5;background:#f5f5e9;color:#222a26;font-size:17px}
 .calculator-numeric .calc-key-blue,.calculator-numeric .calculate-key{border-color:#6d94db;background:#3563b5;color:white}
 .calculator-variable small{color:#e0e6db}
