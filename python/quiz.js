@@ -25,8 +25,9 @@ el("check").onclick=check;el("next").onclick=nextQuestion;el("reviewYes").onclic
 
 // Persist each test independently, including unfinished answers.
 (()=>{
- const key='quiz-progress-v2:'+location.pathname;
- let store;try{store=JSON.parse(localStorage.getItem(key))||{tests:{}}}catch{store={tests:{}}}
+ const folder=location.pathname.slice(0,location.pathname.lastIndexOf('/')+1);
+ const key='quiz-progress-v2:'+folder+'index.html';
+ let store;try{store=JSON.parse(localStorage.getItem(key)??localStorage.getItem('quiz-progress-v2:'+folder)??localStorage.getItem('quiz-progress-v2:'+folder+'test.html'))||{tests:{}}}catch{store={tests:{}}}
  let restoring=false,active=null;
  const signature=value=>{let h=2166136261;for(const c of JSON.stringify(value))h=Math.imul(h^c.charCodeAt(0),16777619);return String(h>>>0)};
  
@@ -60,20 +61,12 @@ el("check").onclick=check;el("next").onclick=nextQuestion;el("reviewYes").onclic
  };
  const originalRender=render;
  render=function(...args){const result=originalRender(...args);save();return result};
- const reset=el('resetTest')??document.createElement('button');
- if(!embedded){
-  reset.type='button';reset.textContent='Làm lại';reset.className='action';reset.id='resetTest';
-  reset.style.cssText='display:block;margin:16px auto';
-  document.querySelector('main').append(reset);
- }
- function resetQuiz(){
+ const dialog=el('python-reset-dialog');
+ el('resetTest').onclick=()=>{dialog.returnValue='';dialog.showModal();};
+ dialog.addEventListener('close',()=>{
+  if(dialog.returnValue!=='reset')return;
   clearTimer();delete store.tests[String(index())];active=null;start(partIndex);
- }
- if(embedded){
-  const dialog=el('python-reset-dialog');
-  reset.onclick=()=>{dialog.returnValue='';dialog.showModal();};
-  dialog.addEventListener('close',()=>{if(dialog.returnValue==='reset')resetQuiz();});
- }else reset.onclick=()=>{if(confirm(TestCore.resetMessage))resetQuiz();};
+ });
  document.addEventListener('click',save,true);
  for(const event of ['input','change','click','submit'])document.addEventListener(event,()=>queueMicrotask(save));
  window.addEventListener('pagehide',save);window.addEventListener('beforeunload',save);

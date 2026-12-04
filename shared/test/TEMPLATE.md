@@ -1,8 +1,6 @@
 # Khung chuẩn đã chốt
 
-Mẫu chuẩn cho tất cả test về sau là bản `math/mt11/index.html` đã được người dùng chốt. Khung dưới đây đã đồng bộ lại với bản này.
-
-Từ bản mt11 hiện tại: `example.html` là khung test, chép trực tiếp code làm bài LG1 giống mt11; `example.js` chỉ chứa cấu hình và dữ liệu mẫu. Đây là mẫu mặc định cho bài mới, thay cho engine `template.js` trước đó.
+`example.html` là khung chuẩn cho bài test hiện từng câu. `example.js` chứa cấu hình và dữ liệu mẫu.
 
 Tạo test: dùng `example.html`, đổi đường dẫn `core.js`, `test.css`, `legacy-ui.js` tới `shared/test/`; đổi đường dẫn `example.js` tới dữ liệu của trang. Chỉ sửa `window.TEST_DATA` gồm `title`, `selectorLabel`, `exams`. Mỗi đề có `title`, `study: ""`, `questions`; mỗi câu có ID cố định, difficulty và nội dung theo mẫu. Công thức dùng MathML. Trắc nghiệm có `options`, `optionsHtml`, `answer` (chỉ số từ 0); Đúng/Sai có `statements`; trả lời ngắn có `answerValue`; tự luận có lời giải và hai lựa chọn tự đánh giá theo mẫu.
 

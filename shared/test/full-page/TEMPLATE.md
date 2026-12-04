@@ -24,6 +24,6 @@ Bảng số câu nổi bên phải báo câu đã trả lời bằng màu xanh d
 
 Sau khi nộp, nút trên header chuyển thành Làm lại và mở hộp xác nhận trước khi xóa bài. Nhấp đúp chữ Đề thi để điền đáp án mà chưa nộp bài. Nhấp đúp lần nữa để xóa các câu trả lời của đề hiện tại. Tiến độ, kết quả và trạng thái xem đáp án được lưu riêng theo đề.
 
-Template này giữ thứ tự toàn bộ đề như tiếng Anh; không tự trộn dữ liệu khi render. Nếu đề Toán/Tin học yêu cầu xếp phần, độ khó hoặc trộn phương án, chuẩn bị và lưu thứ tự ổn định cùng ánh xạ đáp án trước khi truyền dữ liệu. Khung hiện từng câu LG1/mt11 vẫn ở `../example.html` và có quy tắc riêng trong `../TEMPLATE.md`.
+Template này giữ thứ tự toàn bộ đề như tiếng Anh; không tự trộn dữ liệu khi render. Nếu đề Toán/Tin học yêu cầu xếp phần, độ khó hoặc trộn phương án, chuẩn bị và lưu thứ tự ổn định cùng ánh xạ đáp án trước khi truyền dữ liệu. Khung hiện từng câu vẫn ở `../example.html` và có quy tắc riêng trong `../TEMPLATE.md`.
 
 Kiểm tra: `node shared/test/full-page/check.cjs`, `node en/thpt/check.cjs` và kiểm tra Chrome khi đổi giao diện/logic. Mẫu có đủ Toán, Python, trắc nghiệm, đúng/sai và trả lời ngắn nhiều ô để kiểm tra tái sử dụng.
