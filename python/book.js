@@ -1,7 +1,5 @@
 const chapters = [...document.querySelectorAll('.chapter')];
 const links = [...document.querySelectorAll('nav a[data-chapter]')];
-const sidebar = document.querySelector('#sidebar');
-const menu = document.querySelector('#menu');
 const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
 const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
 const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
@@ -26,14 +24,12 @@ function showChapter(id, scroll = false) {
   document.querySelectorAll('.submenu a').forEach(link => link.classList.toggle('active', link.hash === `#${currentSectionId}`));
   document.querySelector('#empty').hidden = true;
   save('python-book-chapter', currentSectionId);
-  sidebar.classList.remove('open');
-  menu.setAttribute('aria-expanded', 'false');
+  BookLayout.setMenu(false);
   if (scroll) window.scrollTo({top: 0, behavior: 'instant'});
   updateReading();
 }
 const last = read('python-book-chapter');
 const initialId = location.hash.slice(1) || last;
-menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(sidebar.classList.toggle('open'))));
 document.querySelectorAll('nav a').forEach(link => link.addEventListener('click', event => {
   event.preventDefault();
   if (location.hash !== link.hash) history.pushState(null, '', link.hash);
@@ -52,9 +48,7 @@ document.querySelector('#search').addEventListener('input', event => {
   if (matches.length) {
     showChapter(matches.some(c => c.id === currentId) ? currentSectionId : matches[0].id);
     // Keep the mobile menu open while typing a search.
-    if (matchMedia('(max-width: 720px)').matches) {
-      sidebar.classList.add('open'); menu.setAttribute('aria-expanded', 'true');
-    }
+    if (BookLayout.isMobile()) BookLayout.setMenu(true);
   } else {
     document.querySelectorAll('.submenu').forEach(submenu => { submenu.hidden = true; });
     links.filter(link => link.hasAttribute('aria-controls')).forEach(link => link.setAttribute('aria-expanded', 'false'));

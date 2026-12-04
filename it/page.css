@@ -1,0 +1,58 @@
+.it-book{background:var(--bg);color:var(--ink);font-size:17px}
+.it-book .topbar .brand{white-space:nowrap}
+.it-book .topbar .tools{gap:10px}
+.it-book #search{width:clamp(140px,26vw,280px);padding:6px 8px}
+.it-book #sidebar{padding-top:12px}
+.it-grade-picker{margin-bottom:12px}
+.it-grade-picker select{width:100%;min-width:0;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui}
+#it-search-status{font-size:13px;color:var(--muted)}
+.it-topics+ .it-topics{margin-top:6px}
+.it-book .chapter{margin-top:0}
+.it-book .chapter>header{padding-bottom:12px;margin-bottom:18px}
+.it-book .chapter-heading{margin:0;color:var(--accent)}
+@media(max-width:720px){
+ .it-book .topbar{padding-inline:10px;gap:8px}
+ .it-book .topbar .brand{font-size:17px}
+ .it-book #search{width:min(43vw,180px);font-size:12px}
+}
+
+.it-book .storage-tables{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.it-book .storage-tables table{table-layout:fixed;overflow-wrap:anywhere}
+.it-book .storage-tables :is(th,td){min-width:0}
+.it-book .chapter{overflow-x:auto}
+
+.it-book .chapter>header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.it-book .showing-practice>:not(header,#quiz){display:none}
+.it-book #practiceTab,.it-book #quiz .q-action,.it-book .reset-dialog .action{
+ padding:5px 10px;border:1px solid var(--line);border-radius:7px;background:var(--soft);color:var(--accent);font:650 14px/1.5 system-ui
+}
+.it-book #practiceTab{flex:none}
+.it-book #quiz{margin:0;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.it-book .quiz-top{padding:0 0 12px;border-bottom:1px solid var(--line)}
+.it-book .q-stats{display:flex;align-items:center;gap:8px}
+.it-book .q-stat{display:flex;align-items:baseline;gap:6px;padding:4px 8px;border-radius:8px;background:var(--bg);white-space:nowrap}
+.it-book .q-stat span{font-size:13px}
+.it-book .q-stat b{font-size:15px}
+.it-book .q-stat.good b{color:var(--accent)}
+.it-book .q-stat.bad b{color:#a73030}
+.it-book .q-stat .stat-short{display:none}
+@media(max-width:520px){
+ .it-book .q-stat .stat-full{display:none}
+ .it-book .q-stat .stat-short{display:inline}
+ .it-book .q-stats{gap:4px}
+ .it-book .q-stat{gap:3px;padding:3px 5px}
+}
+.it-book .quiz-area{padding:0}
+.it-book .q-question{margin:14px 0;font-weight:650;overflow-wrap:anywhere}
+.it-book .q-option{padding:9px 12px;border-radius:8px}
+.it-book .q-option.selected{background:var(--soft);border-color:var(--accent)}
+.it-book .q-option input{accent-color:var(--accent)}
+.it-book .q-actions{justify-content:flex-start;margin:12px 0}
+.it-book .q-actions button{flex:none}
+.it-book .practice-footer{display:flex;justify-content:flex-end;margin-top:16px}
+.it-book .reset-link{padding:0;border:0;background:none;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.it-book .reset-dialog{width:min(380px,calc(100% - 24px));padding:20px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.it-book .reset-dialog::backdrop{background:#182b4366}
+.it-book .reset-dialog h2{margin:0;font-size:21px}
+.it-book .reset-dialog .actions{justify-content:flex-end;margin-bottom:0}
+.it-book .reset-dialog .reset-confirm{background:var(--accent);color:white}

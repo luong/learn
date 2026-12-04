@@ -1,6 +1,6 @@
 'use strict';
 (() => {
- const el=id=>document.getElementById(id),grade=el('grade'),theoryTab=el('theoryTab'),practiceTab=el('practiceTab'),examSelect=el('thptExam');
+ const el=id=>document.getElementById(id),grade=el('grade'),practiceTab=el('practiceTab'),examSelect=el('thptExam');
  const banks={'10':IT_QUESTIONS,'11':IT_QUESTIONS_11},exams=window.TEST_DATA.exams;
  const viewKey=`it-view-v1:${location.pathname}`,examKey=`it-thpt-exam-v1:${location.pathname}`;
  const legacyPath=new URL('thpt/test/',location.href).pathname;
@@ -9,6 +9,7 @@
  try{const selected=localStorage.getItem(examKey)??String(legacy.last??0);if(exams[Number(selected)])examSelect.value=selected;}catch{}
  examSelect.disabled=false;
  function restoreView(){
+  const bookmarked=ITBook.bookmarkedGrade();if(bookmarked){grade.value=bookmarked;return;}
   try{const saved=JSON.parse(localStorage.getItem(viewKey));if(!saved||!['10','11','12'].includes(saved.grade))return;grade.value=saved.grade;if(!location.hash&&saved.mode==='quiz')history.replaceState(null,'','#lam-bai');}catch{}
  }
  function saveView(testing){try{localStorage.setItem(viewKey,JSON.stringify({grade:grade.value,mode:testing?'quiz':'theory'}));localStorage.setItem(examKey,examSelect.value);}catch{}}
@@ -107,22 +108,42 @@
  el('quizForm').addEventListener('submit',event=>{event.preventDefault();if(!state||state.locked||state.pos>=state.order.length||!ready())return;const q=question(),ok=correct();state.correct=state.correct.filter(id=>id!==q.id);state.wrong=state.wrong.filter(id=>id!==q.id);state[ok?'correct':'wrong'].push(q.id);state.locked=true;pauseAuto=false;render();if(!ok)el('next').focus();});
  el('next').addEventListener('click',next);
  el('reviewWrong').addEventListener('click',()=>{if(!state.wrong.length)return;stop();state.order=ordered(state.wrong);state.pos=0;state.review=true;pauseAuto=false;state.choice=null;state.options=[];state.locked=false;render();});
- el('resetTest').addEventListener('click',()=>{if(!confirm(TestCore.resetMessage))return;stop();pauseAuto=false;state=fresh();render();});
+ const resetDialog=el('resetDialog');
+ el('resetTest').addEventListener('click',()=>{
+  resetDialog.returnValue='';
+  resetDialog.showModal();
+ });
+ resetDialog.addEventListener('close',()=>{
+  if(resetDialog.returnValue!=='reset')return;
+  stop();pauseAuto=false;state=fresh();render();
+ });
  bindTestCounters({right:el('rightStat'),wrong:el('wrongStat'),token:()=>activeGrade+':'+activeExam+':'+state.pos+':'+state.order[state.pos],available:()=>!el('quiz').hidden&&!!state&&state.pos<state.order.length,
  isCorrect:correct,
  show:()=>{stop();state.locked=false;const q=question();if(q.type==='truefalse')state.choice=q.statements.map(st=>st.ungraded?null:st.answer);else state.choice=state.options.indexOf(q.answer);pauseAuto=true;render();},
  advance:()=>{el('quizForm').dispatchEvent(new Event('submit',{cancelable:true}));next();},
  previous:()=>{if(el('quiz').hidden||!state||state.pos<=0)return;stop();save();const a=state.answers?.[state.order[state.pos-1]];state.pos--;state.choice=clone(a?.choice??null);state.options=[...(a?.options||[])];state.locked=a?.locked||false;pauseAuto=state.locked;render();}
  });
- function view(){stop();const available=hasQuiz(),testing=available&&location.hash==='#lam-bai';theoryTab.closest('.view-switch').hidden=!available;el('itHeader').dataset.grade=grade.value;for(const value of ['10','11','12','thpt'])el(`grade-${value}`).hidden=value!==grade.value||testing;
-  document.body.classList.toggle('quiz-mode',testing);el('quiz').hidden=!testing||!hasQuiz();el('thptExamPicker').hidden=grade.value!=='thpt';el('thptExamPicker').style.visibility=testing?'visible':'hidden';el('practiceEmpty').hidden=!testing||hasQuiz();
-  theoryTab.setAttribute('aria-pressed',String(!testing));practiceTab.setAttribute('aria-pressed',String(testing));el('quiz').setAttribute('aria-label',grade.value==='thpt'?'Làm đề thi Tin học THPT':`Kiểm tra Tin học ${grade.value}`);
-  document.title=grade.value==='thpt'?'THPT · Đề thi Tin học':`Tin học ${grade.value} · ${testing?'Làm bài':'Tóm tắt kiến thức'}`;saveView(testing);if(testing&&hasQuiz())render();
+ function view(){
+  stop();
+  const chapter=ITBook.sync(),available=hasQuiz(),testing=available&&location.hash==='#lam-bai';
+  const quiz=el('quiz'),heading=chapter.querySelector('header');
+  if(practiceTab.parentElement!==heading)heading.append(practiceTab);
+  if(quiz.parentElement!==chapter)chapter.append(quiz);
+  for(const value of ['10','11','12','thpt'])el(`grade-${value}`).hidden=value!==grade.value;
+  quiz.closest('main').querySelector('.showing-practice')?.classList.remove('showing-practice');
+  chapter.classList.toggle('showing-practice',testing);
+  quiz.hidden=!testing;
+  practiceTab.hidden=!available;
+  practiceTab.textContent=testing?'Lý thuyết':'Làm bài';
+  quiz.setAttribute('aria-label',`Kiểm tra Tin học ${grade.value}`);
+  document.title=`Tin học ${grade.value} · ${testing?'Làm bài':'Tóm tắt kiến thức'}`;
+  saveView(testing);
+  if(testing)render();
  }
  function switchView(testing){save();const hash=testing?'#lam-bai':'#ly-thuyet';if(location.hash!==hash)history.pushState(null,'',hash);view();}
- theoryTab.addEventListener('click',()=>switchView(false));practiceTab.addEventListener('click',()=>switchView(true));
- grade.addEventListener('change',()=>{save();stop();load();view();});examSelect.addEventListener('change',()=>{save();stop();load();view();});
- window.addEventListener('hashchange',view);window.addEventListener('pagehide',()=>{save();stop();});window.addEventListener('pageshow',view);
+ practiceTab.addEventListener('click',()=>switchView(el('quiz').hidden));
+ grade.addEventListener('change',()=>{save();stop();const bookmarked=ITBook.bookmarkedGrade();if(bookmarked&&bookmarked!==grade.value)history.replaceState(null,'','#ly-thuyet');load();view();});examSelect.addEventListener('change',()=>{save();stop();load();view();});
+ window.addEventListener('hashchange',()=>{const bookmarked=ITBook.bookmarkedGrade();if(bookmarked&&bookmarked!==grade.value){save();grade.value=bookmarked;load();}view();});window.addEventListener('pagehide',()=>{save();stop();});window.addEventListener('pageshow',view);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){save();stop();}else autoNext();});
  restoreView();load();view();
 })();

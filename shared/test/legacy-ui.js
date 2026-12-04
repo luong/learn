@@ -6,7 +6,8 @@
   const main=document.querySelector('main');
   const card=document.getElementById('quiz')||document.getElementById('question')?.closest('section.card')||document.querySelector('main>section.card');
   if(!main||!card)return;
-  main.classList.add('test-layout');card.setAttribute('data-test-ui','');
+  if(!main.hasAttribute('data-book-layout'))main.classList.add('test-layout');
+  card.setAttribute('data-test-ui','');
   for(const id of ['right','wrong']){
    const stat=document.getElementById(id)?.parentElement;
    if(stat&&stat.tagName!=='BUTTON'){

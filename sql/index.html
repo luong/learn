@@ -4,38 +4,37 @@
 <meta name="robots" content="noindex">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#843229">
+  <meta name="theme-color" content="#15735b">
   <title>SQL cơ bản</title>
+  <link rel="stylesheet" href="../shared/book/layout.css">
   <style>
-    :root { color-scheme: light; --ink: #292724; --muted: #6b635d; --line: #e6ded4; --accent: #843229; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #faf7f2; color: var(--ink); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
-    main { max-width: 920px; margin: auto; padding: 36px 20px 48px; }
-    header { margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-    header nav { display: flex; gap: 12px; }
-    h1 { margin: 0; font-size: clamp(30px, 5vw, 42px); line-height: 1.2; }
-    header p { margin: 10px 0; color: var(--muted); }
-    h2 { margin: 0 0 12px; color: var(--accent); font-size: 22px; }
     h3 { margin: 16px 0 6px; font-size: 18px; }
     p { margin: 8px 0; }
-    section { margin: 16px 0; padding: 22px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
     dl { margin: 0; display: grid; grid-template-columns: 155px 1fr; gap: 10px 18px; }
     dt { font-weight: 700; }
     dd { margin: 0; }
-    code { font: .88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: #f5eee6; padding: 2px 5px; border-radius: 4px; }
-    pre { margin: 12px 0; padding: 16px; background: #282924; color: #f8f4ec; border-radius: 9px; overflow-x: auto; }
+    code { font: .88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--soft); padding: 2px 5px; border-radius: 4px; }
+    pre { margin: 12px 0; padding: 16px; background: var(--code); color: #f8f4ec; border-radius: 9px; overflow-x: auto; }
     pre code { padding: 0; background: none; color: inherit; }
     .scroll { overflow-x: auto; }
     .example-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .example-head h2 { margin-bottom: 0; }
-    .sample-data-grid { display: grid; grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.5fr); gap: 12px 18px; margin-top: 12px; }
+    .chapter { container-type: inline-size; }
+    .chapter-heading { margin: 0; }
+    .chapter-rule { margin-bottom: 18px; }
+    #sidebar { padding-top: 12px; }
+    #search { width: min(32vw, 280px); }
+    .topbar .tools { flex-wrap: wrap; gap: 8px 14px; }
+    .topbar a { white-space: nowrap; }
+    @media (max-width: 720px) { #search { display: none; } }
+    @media (max-width: 360px) { .topbar { padding-inline: 10px; } .topbar .tools { gap: 8px; } }
+    .sample-data-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); gap: 12px 18px; margin-top: 12px; }
     .sample-data-grid > .scroll { min-width: 0; }
     .sample-data-grid > .scroll:last-child { grid-column: 1 / -1; }
     .sample-data-grid table { font-size: 13px; }
     .sample-data-grid th, .sample-data-grid td { padding: 5px 7px; }
     .sample-data-grid caption { padding-top: 4px; padding-bottom: 7px; font-size: 14px; }
     .sample-data-grid th { white-space: nowrap; }
-    @media (max-width: 700px) { .sample-data-grid { grid-template-columns: 1fr; } }
+    @container (max-width: 560px) { .sample-data-grid { grid-template-columns: 1fr; } }
     .query-result { margin-top: 12px; }
     .query-result table { width: auto; min-width: 280px; font-size: 14px; }
     .query-result th, .query-result td { padding: 5px 10px; }
@@ -45,47 +44,77 @@
     dialog::backdrop { background: #19171499; }
     .dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
     .dialog-head h2 { margin: 0; }
-    .dialog-close { padding: 7px 14px; border: 1px solid var(--line); border-radius: 8px; background: #faf7f2; color: var(--ink); font: inherit; cursor: pointer; }
+    .dialog-close { padding: 7px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; cursor: pointer; }
     .dialog-content { margin-top: 16px; }
     .dialog-content .er-figure { margin-top: 0; }
     table { border-collapse: collapse; width: 100%; font-size: 16px; }
     caption { padding-top: 16px; padding-bottom: 10px; text-align: left; }
     th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-    th { background: #faf4ec; }
-    .er-figure { margin: 22px 0 0; padding: 16px; background: #fcfaf7; border: 1px solid var(--line); border-radius: 12px; }
+    th { background: var(--soft); }
+    .key-list { padding-inline-start: 26px; list-style-type: disc; }
+    .key-list li::marker { color: #000; }
+    .key-label { text-decoration: underline; }
+    .concept-example-table thead th { font-weight: normal; }
+    .concept-table thead th { font-weight: normal; white-space: nowrap; }
+    .concept-table tbody th { font-weight: normal; color: inherit; background: transparent; }
+    .concept-table th, .concept-table td { min-width: 0; overflow-wrap: anywhere; }
+    .er-figure { margin: 22px 0 0; padding: 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
     .er-diagram { display: block; width: 100%; min-width: 700px; height: auto; font-family: system-ui, sans-serif; }
     .note, footer { color: var(--muted); font-size: 15px; }
     ul.note { padding-left: 0; list-style-position: inside; }
     a { color: var(--accent); text-underline-offset: 3px; }
     a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-    @media (max-width: 560px) { main { padding: 24px 12px; } section { padding: 17px; } dl { grid-template-columns: 1fr; gap: 3px; } dd { margin-bottom: 10px; } }
+    @media (max-width: 560px) { dl { grid-template-columns: 1fr; gap: 3px; } dd { margin-bottom: 10px; } }
     @media print { body { background: #fff; font-size: 12px; } main { padding: 0; } section { border-radius: 0; break-inside: avoid; } pre { white-space: pre-wrap; color: #000; background: #f4f4f4; } }
   </style>
 </head>
 <body>
+<header class="topbar">
+  <a class="brand" href="./">SQL</a>
+  <input id="search" type="search" placeholder="Tìm chủ đề" aria-label="Tìm chủ đề SQL" aria-controls="sql-topics">
+  <div class="tools">
+    <a href="highland.html">BT1</a>
+    <a href="spotify.html">BT2</a>
+    <a href="hotel.html">BT3</a>
+    <a href="ticket.html">BT4</a>
+    <button id="menu" type="button" aria-label="Mở danh sách chủ đề" aria-expanded="false" aria-controls="sidebar"><span class="menu-icon" aria-hidden="true"></span></button>
+  </div>
+</header>
+<aside id="sidebar">
+  <nav id="sql-topics" aria-label="Chủ đề SQL">
+    <a href="#gioi-thieu-sql">Giới thiệu SQL</a>
+    <a href="#create">Tạo bảng bằng SQL</a>
+    <a href="#query">Truy vấn bằng SQL</a>
+    <a href="#example-1">Ví dụ 1</a>
+    <a href="#example-2">Ví dụ 2</a>
+    <a href="#example-3">Ví dụ 3</a>
+    <a href="#example-4">Ví dụ 4</a>
+    <a href="#example-5">Ví dụ 5</a>
+    <a href="#example-6">Ví dụ 6</a>
+    <a href="#example-7">Ví dụ 7</a>
+    <a href="#select-reference">Các hàm và thành phần trong SELECT</a>
+    <a href="#common-commands">Các lệnh SQL thông dụng</a>
+  </nav>
+  <p id="search-status" role="status" hidden>Không tìm thấy chủ đề.</p>
+</aside>
 <main>
-  <header>
-    <h1>SQL cơ bản</h1>
-    <nav aria-label="Bài tập">
-      <a href="highland.html">BT1</a>
-      <a href="spotify.html">BT2</a>
-      <a href="hotel.html">BT3</a>
-      <a href="ticket.html">BT4</a>
-    </nav>
-  </header>
-
+  <section class="chapter" aria-labelledby="gioi-thieu-sql">
+    <h2 id="gioi-thieu-sql" class="chapter-heading chapter-rule">Giới thiệu SQL</h2>
   <section aria-labelledby="concepts">
-    <h2 id="concepts">1. Các khái niệm</h2>
-    <dl>
-      <dt>RDBMS</dt><dd>Hệ quản trị cơ sở dữ liệu quan hệ: phần mềm quản lý dữ liệu trong các bảng có liên hệ với nhau. Ví dụ: SQLite, MySQL, SQL Server.</dd>
-      <dt>Database</dt><dd>Cơ sở dữ liệu: nơi chứa các bảng và dữ liệu của một hệ thống, ví dụ <code>highland</code>.</dd>
-      <dt>Table</dt><dd>Bảng: lưu dữ liệu về một đối tượng, ví dụ bảng <code>san_pham</code>.</dd>
-      <dt>Field</dt><dd>Trường (cột): một thuộc tính, ví dụ <code>ten_san_pham</code>, <code>don_gia</code>.</dd>
-      <dt>Record</dt><dd>Dòng (record): thông tin về một đối tượng cụ thể, ví dụ một sản phẩm.</dd>
-    </dl>
+    <h3 id="concepts">Các khái niệm</h3>
+    <table class="concept-table">
+      <thead><tr><th scope="col">Thuật ngữ</th><th scope="col">Ý nghĩa</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">RDBMS</th><td>Hệ quản trị cơ sở dữ liệu quan hệ: phần mềm quản lý dữ liệu trong các bảng có liên hệ với nhau. Ví dụ: SQLite, MySQL, SQL Server.</td></tr>
+        <tr><th scope="row">Database</th><td>Cơ sở dữ liệu: nơi chứa các bảng và dữ liệu của một hệ thống, ví dụ <code>highland</code>.</td></tr>
+        <tr><th scope="row">Table</th><td>Bảng: lưu dữ liệu về một đối tượng, ví dụ bảng <code>san_pham</code>.</td></tr>
+        <tr><th scope="row">Field</th><td>Trường (cột): một thuộc tính, ví dụ <code>ten_san_pham</code>, <code>don_gia</code>.</td></tr>
+        <tr><th scope="row">Record</th><td>Dòng (record): thông tin về một đối tượng cụ thể, ví dụ một sản phẩm.</td></tr>
+      </tbody>
+    </table>
     <div class="scroll">
-      <table>
-        <caption>Database <code>highland</code>, bảng <code>sản phẩm</code>, 3 cột, 2 dòng (record).</caption>
+      <table class="concept-example-table">
+        <caption>VD: Database <code>highland</code>, bảng <code>sản phẩm</code>, 3 cột, 2 dòng (record).</caption>
         <thead><tr><th scope="col">id</th><th scope="col">ten_san_pham</th><th scope="col">don_gia</th></tr></thead>
         <tbody><tr><td>1</td><td>Phin sữa đá</td><td>35000</td></tr><tr><td>2</td><td>Trà sen vàng</td><td>45000</td></tr></tbody>
       </table>
@@ -93,9 +122,11 @@
   </section>
 
   <section aria-labelledby="keys">
-    <h2 id="keys">2. Khóa chính và khóa ngoại</h2>
-    <p><strong>Khóa chính (PRIMARY KEY):</strong> xác định duy nhất mỗi dòng; không trùng và không được <code>NULL</code>. Ví dụ: <code>khach_hang.id</code>.</p>
-    <p><strong>Khóa ngoại (FOREIGN KEY):</strong> liên kết với khóa chính của bảng được tham chiếu. Ví dụ: <code>hoa_don.khach_hang_id</code> tham chiếu <code>khach_hang.id</code>.</p>
+    <h3 id="keys">Khóa chính và khóa ngoại</h3>
+    <ul class="key-list">
+      <li><span class="key-label">Khóa chính (PRIMARY KEY):</span> xác định duy nhất mỗi dòng; không trùng và không được <code>NULL</code>. Ví dụ: <code>khach_hang.id</code>.</li>
+      <li><span class="key-label">Khóa ngoại (FOREIGN KEY):</span> liên kết với khóa chính của bảng được tham chiếu. Ví dụ: <code>hoa_don.khach_hang_id</code> tham chiếu <code>khach_hang.id</code>.</li>
+    </ul>
     <p>Một khách hàng có thể có nhiều hóa đơn. Giá trị khóa ngoại khi có dữ liệu phải tồn tại ở bảng được tham chiếu.</p>
     <figure class="er-figure">
       <div class="scroll" tabindex="0" role="region" aria-label="Thiết kế khách hàng và hóa đơn">
@@ -121,7 +152,7 @@
   </section>
 
   <section aria-labelledby="types">
-    <h2 id="types">3. Kiểu dữ liệu thường dùng</h2>
+    <h3 id="types">Kiểu dữ liệu thường dùng</h3>
     <div class="scroll">
       <table>
         <thead><tr><th scope="col">Kiểu</th><th scope="col">Ý nghĩa</th><th scope="col">Ví dụ</th></tr></thead>
@@ -137,9 +168,10 @@
       </table>
     </div>
   </section>
+  </section>
 
-  <section aria-labelledby="create">
-    <h2 id="create">4. Tạo bảng bằng SQL</h2>
+  <section class="chapter" aria-labelledby="create">
+    <h2 id="create" class="chapter-heading chapter-rule">Tạo bảng bằng SQL</h2>
     <pre><code>CREATE TABLE khach_hang (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     ho_ten VARCHAR(100) NOT NULL,
@@ -159,8 +191,8 @@ CREATE TABLE hoa_don (
     </ul>
   </section>
 
-  <section aria-labelledby="query">
-    <h2 id="query">5. Truy vấn bằng SQL</h2>
+  <section class="chapter" aria-labelledby="query">
+    <h2 id="query" class="chapter-heading chapter-rule">Truy vấn bằng SQL</h2>
     <figure class="er-figure">
       <div class="scroll" tabindex="0" role="region" aria-label="Thiết kế sản phẩm, hóa đơn và chi tiết hóa đơn">
         <svg class="er-diagram" viewBox="0 0 960 320" role="img" aria-labelledby="query-er-title query-er-desc" xmlns="http://www.w3.org/2000/svg">
@@ -233,9 +265,9 @@ CREATE TABLE hoa_don (
     </div>
   </section>
 
-  <section aria-labelledby="example-1">
-    <div class="example-head">
-      <h2 id="example-1">Ví dụ 1</h2>
+  <section class="chapter" aria-labelledby="example-1">
+    <div class="example-head chapter-rule">
+      <h2 id="example-1" class="chapter-heading">Ví dụ 1</h2>
       <nav class="example-links" aria-label="Tài liệu cho ví dụ 1">
         <a href="#query-er-title" data-reference="diagram" aria-haspopup="dialog">Thiết kế</a>
         <a href="#sample-data" data-reference="data" aria-haspopup="dialog">Dữ liệu</a>
@@ -258,9 +290,9 @@ ORDER BY ten_san_pham ASC;</code></pre>
     </div>
   </section>
 
-  <section aria-labelledby="example-2">
-    <div class="example-head">
-      <h2 id="example-2">Ví dụ 2</h2>
+  <section class="chapter" aria-labelledby="example-2">
+    <div class="example-head chapter-rule">
+      <h2 id="example-2" class="chapter-heading">Ví dụ 2</h2>
       <nav class="example-links" aria-label="Tài liệu cho ví dụ 2">
         <a href="#query-er-title" data-reference="diagram" aria-haspopup="dialog">Thiết kế</a>
         <a href="#sample-data" data-reference="data" aria-haspopup="dialog">Dữ liệu</a>
@@ -284,9 +316,9 @@ WHERE don_gia &gt; 40000;</code></pre>
 
 
 
-  <section aria-labelledby="example-3">
-    <div class="example-head">
-      <h2 id="example-3">Ví dụ 3</h2>
+  <section class="chapter" aria-labelledby="example-3">
+    <div class="example-head chapter-rule">
+      <h2 id="example-3" class="chapter-heading">Ví dụ 3</h2>
       <nav class="example-links" aria-label="Tài liệu cho ví dụ 3">
         <a href="#query-er-title" data-reference="diagram" aria-haspopup="dialog">Thiết kế</a>
         <a href="#sample-data" data-reference="data" aria-haspopup="dialog">Dữ liệu</a>
@@ -309,9 +341,9 @@ ORDER BY ngay_lap DESC;</code></pre>
     </div>
   </section>
 
-  <section aria-labelledby="example-4">
-    <div class="example-head">
-      <h2 id="example-4">Ví dụ 4</h2>
+  <section class="chapter" aria-labelledby="example-4">
+    <div class="example-head chapter-rule">
+      <h2 id="example-4" class="chapter-heading">Ví dụ 4</h2>
       <nav class="example-links" aria-label="Tài liệu cho ví dụ 4">
         <a href="#query-er-title" data-reference="diagram" aria-haspopup="dialog">Thiết kế</a>
         <a href="#sample-data" data-reference="data" aria-haspopup="dialog">Dữ liệu</a>
@@ -339,9 +371,9 @@ ORDER BY h.thanh_toan DESC;</code></pre>
       </table>
     </div>
   </section>
-  <section aria-labelledby="example-5">
-    <div class="example-head">
-      <h2 id="example-5">Ví dụ 5</h2>
+  <section class="chapter" aria-labelledby="example-5">
+    <div class="example-head chapter-rule">
+      <h2 id="example-5" class="chapter-heading">Ví dụ 5</h2>
       <nav class="example-links" aria-label="Tài liệu cho ví dụ 5">
         <a href="#query-er-title" data-reference="diagram" aria-haspopup="dialog">Thiết kế</a>
         <a href="#sample-data" data-reference="data" aria-haspopup="dialog">Dữ liệu</a>
@@ -365,9 +397,9 @@ WHERE id = 3;</code></pre>
     </div>
   </section>
 
-  <section aria-labelledby="example-6">
-    <div class="example-head">
-      <h2 id="example-6">Ví dụ 6</h2>
+  <section class="chapter" aria-labelledby="example-6">
+    <div class="example-head chapter-rule">
+      <h2 id="example-6" class="chapter-heading">Ví dụ 6</h2>
       <nav class="example-links" aria-label="Tài liệu cho ví dụ 6">
         <a href="#query-er-title" data-reference="diagram" aria-haspopup="dialog">Thiết kế</a>
         <a href="#sample-data" data-reference="data" aria-haspopup="dialog">Dữ liệu</a>
@@ -390,9 +422,9 @@ VALUES (&#x27;Bạc xỉu&#x27;, 39000);</code></pre>
     </div>
   </section>
 
-  <section aria-labelledby="example-7">
-    <div class="example-head">
-      <h2 id="example-7">Ví dụ 7</h2>
+  <section class="chapter" aria-labelledby="example-7">
+    <div class="example-head chapter-rule">
+      <h2 id="example-7" class="chapter-heading">Ví dụ 7</h2>
       <nav class="example-links" aria-label="Tài liệu cho ví dụ 7">
         <a href="#query-er-title" data-reference="diagram" aria-haspopup="dialog">Thiết kế</a>
         <a href="#sample-data" data-reference="data" aria-haspopup="dialog">Dữ liệu</a>
@@ -415,8 +447,8 @@ WHERE id = 1;</code></pre>
     </div>
   </section>
 
-  <section aria-labelledby="select-reference">
-    <h2 id="select-reference">6. Các hàm và thành phần trong SELECT</h2>
+  <section class="chapter" aria-labelledby="select-reference">
+    <h2 id="select-reference" class="chapter-heading chapter-rule">Các hàm và thành phần trong SELECT</h2>
     <div class="scroll">
       <table>
         <thead><tr><th scope="col">Hàm</th><th scope="col">Ý nghĩa</th><th scope="col">Ví dụ</th></tr></thead>
@@ -440,8 +472,8 @@ WHERE id = 1;</code></pre>
       </table>
     </div>
   </section>
-  <section aria-labelledby="common-commands">
-    <h2 id="common-commands">7. Các lệnh SQL thông dụng</h2>
+  <section class="chapter" aria-labelledby="common-commands">
+    <h2 id="common-commands" class="chapter-heading chapter-rule">Các lệnh SQL thông dụng</h2>
     <div class="scroll">
       <table>
         <thead><tr><th scope="col">Mục đích</th><th scope="col">Ví dụ</th></tr></thead>
@@ -469,6 +501,8 @@ WHERE id = 1;</code></pre>
   </div>
   <div class="dialog-content" id="reference-content"></div>
 </dialog>
+<script src="../shared/book/layout.js"></script>
+<script src="page.js"></script>
 <script>
 (() => {
   const dialog = document.getElementById('reference-dialog');
