@@ -57,7 +57,8 @@
 }
 .landing-practice .good .value,.landing-practice .feedback.ok,.landing-practice .tf-row[data-result="correct"]{color:#15735b}
 .landing-practice .bad .value,.landing-practice .feedback.no,.landing-practice .tf-row[data-result="wrong"]{color:#a73030}
-.landing-practice .question{font-weight:650;margin:14px 0;overflow-wrap:anywhere}
+.landing-practice .question{font-size:inherit;font-weight:400;margin:14px 0;overflow-wrap:anywhere}
+.landing-practice .question :is(b,strong){font-weight:inherit}
 .landing-practice .options{display:grid;gap:8px}
 .landing-practice .option{display:flex;align-items:flex-start;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
 .landing-practice .option.selected{background:var(--soft);border-color:var(--accent)}

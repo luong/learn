@@ -33,16 +33,57 @@
 .code-answer>summary{display:list-item;width:fit-content;cursor:pointer;padding:8px 14px;border:1px solid var(--line);border-radius:7px;background:var(--soft);color:var(--accent);font-size:14px}
 .code-answer>summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .code-answer .code-wrap{margin-top:12px}
-.python-book .topbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,320px) minmax(0,1fr)}
-.python-book .header-search{min-width:0}
+.python-book .header-search{width:min(32vw,320px)}
 .python-book .header-search #search{width:100%;padding:6px 8px}
-.python-book .tools{justify-self:end;white-space:nowrap}
+.python-book .tools{margin-inline-start:auto;white-space:nowrap}
+.python-book .search-divider{color:var(--muted)}
 @media(max-width:720px){
- .python-book .topbar{grid-template-columns:1fr auto;padding-inline:9px;gap:6px}
+ .python-book .topbar{padding-inline:9px;gap:6px}
  .python-book .brand{font-size:16px}
  .python-book .tools{gap:5px;font-size:12px}
- .python-book .header-search{display:none}
+ .python-book :is(.header-search,.search-divider){display:none}
 }
 
 .python-book #sidebar{padding-top:10px}
 .python-book #search-status:empty{display:none}
+
+.python-quiz-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:16px}
+.python-quiz-heading .chapter-heading{margin:0}
+#python-quiz-topics{display:flex;align-items:center;gap:8px;margin-inline-start:auto;font-size:14px}
+#python-quiz-topics label{white-space:nowrap}
+#python-quiz-topics select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:4px 8px;background:var(--paper)}
+#python-quiz .stats{display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+#python-quiz .stat{display:flex;align-items:baseline;gap:6px;padding:4px 8px;border:0;border-radius:8px;background:var(--bg);font-size:13px;white-space:nowrap}
+#python-quiz .stat .label{color:var(--muted)}
+#python-quiz .stat .value{font-weight:750;font-size:15px}
+#python-quiz .good .value,#python-quiz .feedback.ok{color:var(--accent)}
+#python-quiz .bad .value,#python-quiz .feedback.no{color:#a73030}
+#python-quiz .hidden,#python-quiz .finish:not(.show),#python-quiz .stat-short{display:none}
+#python-quiz .question{font-size:inherit;font-weight:400;margin:14px 0;overflow-wrap:anywhere}
+#python-quiz .question strong{font-weight:inherit}
+#python-quiz .question .source{font-size:13px;color:var(--muted)}
+#python-quiz .options{display:grid;gap:8px}
+#python-quiz .option{display:flex;align-items:flex-start;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;overflow-wrap:anywhere}
+#python-quiz .option > span{min-width:0;flex:1}
+#python-quiz .option.selected{background:var(--soft);border-color:var(--accent)}
+#python-quiz .option.incorrect{background:#fff3f2;border-color:#a73030}
+#python-quiz input[type=radio]{flex:none;accent-color:var(--accent);margin-top:.55em}
+#python-quiz pre{max-width:100%;overflow-x:auto;padding:10px;background:var(--bg);border-radius:8px;font-size:14px}
+#python-quiz .feedback{font-size:14px;margin-top:8px}
+#python-quiz .actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#python-quiz .action{padding:5px 10px;border:1px solid var(--line);border-radius:7px;background:var(--soft);color:var(--accent);font:650 14px/1.5 system-ui}
+#python-quiz .action:disabled{opacity:.5;cursor:default}
+#python-quiz .practice-footer{display:flex;justify-content:flex-end;margin-top:16px}
+#python-quiz .reset-link{padding:0;border:0;background:none;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#python-quiz .reset-dialog{width:min(380px,calc(100% - 24px));padding:20px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+#python-quiz .reset-dialog::backdrop{background:#182b4366}
+#python-quiz .reset-dialog h2{margin:0;font-size:21px}
+#python-quiz .reset-dialog .actions{justify-content:flex-end;margin-bottom:0}
+#python-quiz .reset-confirm{background:var(--accent);color:white}
+@media(max-width:520px){
+  #python-quiz .stat .stat-full{display:none}
+  #python-quiz .stat .stat-short{display:inline}
+  #python-quiz .stats{gap:4px}
+  #python-quiz .stat{gap:3px;padding:3px 5px;font-size:12px}
+  #python-quiz .stat .value{font-size:13px}
+}

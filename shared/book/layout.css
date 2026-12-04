@@ -84,3 +84,6 @@ footer{font-size:14px;color:var(--muted);padding:20px 0 45px}
 @media(max-width:1000px){.chapter{padding-top:19.6px}}
 @media(max-width:720px){.chapter{padding-top:17.5px}}
 @media print{.chapter{padding:0}}
+
+.quiz-finish-title{font-size:17px}
+@media(max-width:720px){.quiz-finish-title{font-size:15px}}

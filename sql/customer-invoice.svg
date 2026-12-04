@@ -1,0 +1,17 @@
+<svg font-family="system-ui, sans-serif" viewBox="0 0 740 196" role="img" aria-labelledby="er-title er-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="er-title">Quan hệ giữa khách hàng và hóa đơn</title>
+          <desc id="er-desc">Một khách hàng có nhiều hóa đơn. Khóa ngoại hoa_don.khach_hang_id tham chiếu khóa chính khach_hang.id.</desc>
+          <path d="M300 92 H370 V128 H440" fill="none" stroke="#92725d" stroke-width="2"/>
+          <text x="314" y="82" font-size="15" fill="#6b635d" font-weight="700">1</text>
+          <text x="415" y="118" font-size="15" fill="#6b635d" font-weight="700">N</text>
+<g transform="translate(20,20)"><rect width="280" height="156" rx="10" fill="white" stroke="#28567b" stroke-width="1.4"/><path d="M10 0 H270 Q280 0 280 10 V48 H0 V10 Q0 0 10 0" fill="#e8eff9"/><text x="16" y="30" fill="#28567b" font-size="18" font-weight="700">khach_hang</text>
+<line x1="0" y1="48" x2="280" y2="48" stroke="#e6ded4"/><text x="12" y="71" font-size="11" font-weight="700" fill="#28567b">PK</text><text x="40" y="71" font-size="12" fill="#292724">id</text><text x="270" y="71" text-anchor="end" font-size="10" fill="#6b635d">INT</text>
+<line x1="0" y1="84" x2="280" y2="84" stroke="#e6ded4"/><text x="12" y="107" font-size="11" font-weight="700" fill="#28567b"></text><text x="40" y="107" font-size="12" fill="#292724">ho_ten</text><text x="270" y="107" text-anchor="end" font-size="10" fill="#6b635d">VARCHAR(100)</text>
+<line x1="0" y1="120" x2="280" y2="120" stroke="#e6ded4"/><text x="12" y="143" font-size="11" font-weight="700" fill="#28567b"></text><text x="40" y="143" font-size="12" fill="#292724">so_dien_thoai</text><text x="270" y="143" text-anchor="end" font-size="10" fill="#6b635d">VARCHAR(15)</text>
+</g>
+<g transform="translate(440,20)"><rect width="280" height="156" rx="10" fill="white" stroke="#8c5c14" stroke-width="1.4"/><path d="M10 0 H270 Q280 0 280 10 V48 H0 V10 Q0 0 10 0" fill="#fff1d9"/><text x="16" y="30" fill="#8c5c14" font-size="18" font-weight="700">hoa_don</text>
+<line x1="0" y1="48" x2="280" y2="48" stroke="#e6ded4"/><text x="12" y="71" font-size="11" font-weight="700" fill="#8c5c14">PK</text><text x="40" y="71" font-size="12" fill="#292724">id</text><text x="270" y="71" text-anchor="end" font-size="10" fill="#6b635d">INT</text>
+<line x1="0" y1="84" x2="280" y2="84" stroke="#e6ded4"/><text x="12" y="107" font-size="11" font-weight="700" fill="#8c5c14">FK</text><text x="40" y="107" font-size="12" fill="#292724">khach_hang_id</text><text x="270" y="107" text-anchor="end" font-size="10" fill="#6b635d">INT</text>
+<line x1="0" y1="120" x2="280" y2="120" stroke="#e6ded4"/><text x="12" y="143" font-size="11" font-weight="700" fill="#8c5c14"></text><text x="40" y="143" font-size="12" fill="#292724">ngay_lap</text><text x="270" y="143" text-anchor="end" font-size="10" fill="#6b635d">DATETIME</text>
+</g>
+        </svg>
